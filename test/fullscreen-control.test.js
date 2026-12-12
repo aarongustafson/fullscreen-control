@@ -330,6 +330,101 @@ describe('FullscreenControlElement', () => {
 			log.mockRestore();
 		});
 
+		it('uses error-message before legacy error-text and updates existing feedback in place', async () => {
+			const button = await setupWrapper();
+			element.errorText = 'Legacy message';
+			element.errorMessage = 'Impossible de passer en plein écran.';
+			const error = new Error('Denied');
+			element.requestFullscreen = vi.fn().mockRejectedValue(error);
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			try {
+				button.focus();
+				await element.enterFullscreen();
+				const status = element.querySelector('[role="status"]');
+				expect(element.getAttribute('error-message')).toBe(
+					'Impossible de passer en plein écran.',
+				);
+				expect(status.textContent).toBe(element.errorMessage);
+				element.errorText = 'Updated legacy message';
+				expect(status.textContent).toBe(element.errorMessage);
+				element.removeAttribute('error-message');
+				expect(status.textContent).toBe('Updated legacy message');
+				expect(element.querySelector('[role="status"]')).toBe(status);
+				expect(element.querySelector(':scope > button')).toBe(button);
+				expect(document.activeElement).toBe(button);
+			} finally {
+				log.mockRestore();
+			}
+		});
+
+		it('reports request failures after feedback without changing existing completion semantics', async () => {
+			await setupWrapper();
+			const error = new Error('Denied');
+			element.errorText = 'Try native controls.';
+			element.requestFullscreen = vi.fn().mockRejectedValue(error);
+			const failures = [];
+			element.addEventListener('fullscreen-control:error', (event) => {
+				failures.push({
+					action: event.detail.action,
+					error: event.detail.error,
+					target: event.detail.target,
+					flags: [event.bubbles, event.composed, event.cancelable],
+					message:
+						element.querySelector('[role="status"]').textContent,
+				});
+			});
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			try {
+				await expect(
+					element.enterFullscreen(),
+				).resolves.toBeUndefined();
+				setFullscreenElement(element);
+				document.dispatchEvent(new Event('fullscreenchange'));
+				document.exitFullscreen = vi.fn().mockRejectedValue(error);
+				await expect(element.exitFullscreen()).resolves.toBeUndefined();
+				expect(failures).toEqual(
+					['enter', 'exit'].map((action) => ({
+						action,
+						error,
+						target: element,
+						flags: [true, true, false],
+						message: 'Try native controls.',
+					})),
+				);
+			} finally {
+				log.mockRestore();
+			}
+		});
+
+		it('does not let an old entry block setup or report failures after reconnection', async () => {
+			await setupWrapper();
+			let rejectEntry;
+			element.requestFullscreen = vi.fn(
+				() => new Promise((resolve, reject) => (rejectEntry = reject)),
+			);
+			const failure = vi.fn();
+			element.addEventListener('fullscreen-control:error', failure);
+			const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+			try {
+				const entry = element.enterFullscreen();
+				element.remove();
+				await reconnectElement();
+				const button = element.querySelector(':scope > button');
+				expect(button).not.toBeNull();
+				rejectEntry(new Error('Old request'));
+				await entry;
+				await waitForComponent();
+				expect(element.querySelector(':scope > button')).toBe(button);
+				expect(
+					element.querySelector('[role="status"]').textContent,
+				).toBe('');
+				expect(failure).not.toHaveBeenCalled();
+				expect(log).not.toHaveBeenCalled();
+			} finally {
+				log.mockRestore();
+			}
+		});
+
 		it('reports unavailable fullscreen without changing the authored content', async () => {
 			await setupWrapper();
 			element.requestFullscreen = undefined;
@@ -466,6 +561,29 @@ describe('FullscreenControlElement', () => {
 	});
 
 	describe('{name} token replacement', () => {
+		it('inserts special replacement sequences literally into every entry and exit template', async () => {
+			element.target = 'self';
+			const name = "$& $$ $` $' <img src=x>";
+			element.setAttribute('aria-label', name);
+			element.buttonText = 'View {name}: {name}';
+			element.buttonLabel = 'View {name}: {name} fullscreen';
+			element.exitText = 'Exit {name}';
+			element.exitLabel = 'Exit {name} fullscreen';
+			await reconnectElement();
+			const button = element.querySelector(':scope > button');
+			expect(button.textContent).toBe(`View ${name}: ${name}`);
+			expect(button.getAttribute('aria-label')).toBe(
+				`View ${name}: ${name} fullscreen`,
+			);
+			setFullscreenElement(element);
+			document.dispatchEvent(new Event('fullscreenchange'));
+			expect(button.textContent).toBe(`Exit ${name}`);
+			expect(button.getAttribute('aria-label')).toBe(
+				`Exit ${name} fullscreen`,
+			);
+			expect(button.querySelector('img')).toBeNull();
+		});
+
 		it('should replace {name} with video aria-label in button-text', async () => {
 			const video = document.createElement('video');
 			video.setAttribute('aria-label', 'Product demo');

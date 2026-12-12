@@ -5,6 +5,15 @@
 export type FullscreenControlEnterEvent = CustomEvent<void>;
 export type FullscreenControlExitEvent = CustomEvent<void>;
 
+export interface FullscreenControlErrorDetail {
+	action: 'enter' | 'exit';
+	error: unknown;
+	target: Element;
+}
+
+export type FullscreenControlErrorEvent =
+	CustomEvent<FullscreenControlErrorDetail>;
+
 export class FullscreenControlElement extends HTMLElement {
 	/** Visible button text. Supports the `{name}` token. */
 	buttonText: string;
@@ -18,6 +27,8 @@ export class FullscreenControlElement extends HTMLElement {
 	exitLabel: string;
 	/** Visible failure feedback in self mode; inserted as plain text. */
 	errorText: string;
+	/** Failure feedback; takes precedence over errorText. */
+	errorMessage: string;
 
 	/** Programmatically enters fullscreen mode. */
 	enterFullscreen(): Promise<void>;
@@ -34,6 +45,11 @@ export class FullscreenControlElement extends HTMLElement {
 	addEventListener(
 		type: 'fullscreen-control:exit',
 		listener: (event: FullscreenControlExitEvent) => void,
+		options?: boolean | AddEventListenerOptions,
+	): void;
+	addEventListener(
+		type: 'fullscreen-control:error',
+		listener: (event: FullscreenControlErrorEvent) => void,
 		options?: boolean | AddEventListenerOptions,
 	): void;
 	addEventListener(

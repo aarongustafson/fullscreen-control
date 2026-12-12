@@ -88,27 +88,27 @@ page’s Permissions Policy before adopting it.
 
 ## Labels and localization
 
-| Attribute      | Property      | Default                                                                 | Behavior                                                                          |
-| -------------- | ------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `button-text`  | `buttonText`  | `"View fullscreen"`                                                     | Visible text; missing or empty values use the default.                            |
-| `button-label` | `buttonLabel` | `""`                                                                    | Optional accessible name. Empty or identical resolved labels omit `aria-label`.   |
-| `exit-text`    | `exitText`    | `"Exit fullscreen"`                                                     | Visible exit text when the wrapper is fullscreen in self mode. Supports `{name}`. |
-| `exit-label`   | `exitLabel`   | `""`                                                                    | Optional exit accessible name in self mode. Supports `{name}`.                    |
-| `error-text`   | `errorText`   | `"Unable to change fullscreen. Try again or use the browser controls."` | Plain-text entry/exit failure feedback in self mode.                              |
+| Attribute       | Property       | Default                                                                 | Behavior                                                                                     |
+| --------------- | -------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `button-text`   | `buttonText`   | `"View fullscreen"`                                                     | Visible text; missing or empty values use the default.                                       |
+| `button-label`  | `buttonLabel`  | `""`                                                                    | Optional accessible name. Empty or identical resolved labels omit `aria-label`.              |
+| `exit-text`     | `exitText`     | `"Exit fullscreen"`                                                     | Visible exit text when the wrapper is fullscreen in self mode. Supports `{name}`.            |
+| `exit-label`    | `exitLabel`    | `""`                                                                    | Optional exit accessible name in self mode. Supports `{name}`.                               |
+| `error-text`    | `errorText`    | `"Unable to change fullscreen. Try again or use the browser controls."` | Plain-text entry/exit failure feedback in self mode.                                         |
+| `error-message` | `errorMessage` | Falls back to `errorText`.                                              | Preferred failure message in self mode; a nonempty value takes precedence over `error-text`. |
 
 These string properties reflect to their attributes. Setting `null`, `undefined`,
 or an empty string removes the attribute. Getters return the defaults above.
-The bundled TypeScript declarations describe the string-valued public API.
+The bundled TypeScript declarations retain the string-valued public API.
+`errorText` still reads the legacy attribute and its default; `errorMessage`
+reads the effective message. Changing either attribute updates visible failure
+feedback without replacing the button or status region.
 
 Every `{name}` token uses the media’s first nonempty `aria-label` or `title`,
 then an empty string. This is not a full accessible-name calculation:
 `aria-labelledby`, captions, and other native naming sources are not consulted.
-Resolved labels are assigned as text, not parsed as HTML. However, the media
-name is passed to `String.replace` as a replacement string, not a literal value.
-Names containing [replacement patterns](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#specifying_a_string_as_the_replacement)
-such as `$&` or `$$` are interpreted accordingly. For example, a name of `$&`
-leaves `{name}` in the resolved label. Avoid replacement sequences in names
-used with `{name}`; this is an existing runtime limitation.
+Names are inserted as literal text, not parsed as HTML or interpreted as
+replacement patterns. Values such as `$&` or `$$` remain unchanged.
 In self mode, `{name}` uses the host’s `aria-label` or `title`, not a descendant.
 The entry and exit labels are separate; an entry `button-label` is not reused
 for the exit action.
@@ -137,7 +137,7 @@ region without moving, cloning, or replacing authored content.
   aria-label="Product presentation"
   button-text="View fullscreen"
   exit-text="Exit fullscreen"
-  error-text="Fullscreen is unavailable. You can still read the presentation here."
+  error-message="Fullscreen is unavailable. You can still read the presentation here."
 >
   <h2>Product presentation</h2>
   <p>Keep the presentation and its links together.</p>
@@ -213,13 +213,22 @@ independently. Neither component is required to read the unenhanced code.
 | `toggleFullscreen()` | `void`          | Starts entry or exit without returning its promise.                         |
 
 The component logs request failures, including unavailable APIs, to the console.
-In self mode, it also shows `error-text` in a generated `role="status"` region.
+In self mode, it also shows `errorMessage` in a generated `role="status"` region.
 The message clears on the next attempt; a failed request leaves the button
 available for retry and doesn’t claim the fullscreen state changed. The methods
-do not return a success flag. Media mode retains console-only feedback.
+do not return a success flag. Media mode adds no visible failure message.
 Keep native controls and fallback links usable, and provide authored, localized
 recovery guidance when fullscreen is important to a task. There is no simulated
 fullscreen or expanded-view fallback.
+
+`fullscreen-control:error` lets applications provide their own recovery UI in
+either mode. It fires after logging and any status update, with
+`detail: { action, error, target }`: `action` is `"enter"` or `"exit"`, `error`
+is the caught value (`unknown` in TypeScript), and `target` is the element
+involved in that request. It bubbles, is composed, and is not cancelable.
+Missing-target warnings and exit calls when this target is not fullscreen do
+not emit it. Catching a request failure still fulfills the existing method's
+promise; it does not signal success.
 
 | Event                      | Detail | Behavior                                               |
 | -------------------------- | ------ | ------------------------------------------------------ |
@@ -278,6 +287,10 @@ The component adds `role="group"` only when the author did not provide a role.
 ## Lifecycle and browser limits
 
 Initialization is scheduled for an animation frame, with a timer fallback.
+Disconnecting invalidates pending requests for component feedback and setup:
+an old rejection cannot update a reconnected instance, emit its error event,
+or block its new controls. This does not cancel the browser's native fullscreen
+request; observed native transitions remain authoritative.
 Direct-child media or wrapper insertion/removal rebuilds the enhancement;
 changes inside an unchanged nested wrapper are not watched for media replacement.
 In self mode, descendant changes do not rebuild the enhancement or replace

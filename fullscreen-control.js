@@ -294,6 +294,11 @@ export class FullscreenControlElement extends HTMLElement {
 		}
 		this._observeTargetAttributes();
 		this._startFullscreenObserver();
+		if (this._isFullscreen()) {
+			this._isFullscreenActive = true;
+			this._updateButtonText();
+			document.addEventListener('keydown', this._handleEscape);
+		}
 		return true;
 	}
 

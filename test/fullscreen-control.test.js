@@ -425,6 +425,38 @@ describe('FullscreenControlElement', () => {
 			}
 		});
 
+		it('shows the exit action when a native request completes before reconnect setup', async () => {
+			await setupWrapper();
+			let resolveEntry;
+			element.requestFullscreen = vi.fn(
+				() => new Promise((resolve) => (resolveEntry = resolve)),
+			);
+			const enter = vi.fn();
+			const exit = vi.fn();
+			element.addEventListener('fullscreen-control:enter', enter);
+			element.addEventListener('fullscreen-control:exit', exit);
+			const entry = element.enterFullscreen();
+			element.remove();
+			document.body.appendChild(element);
+			setFullscreenElement(element);
+			document.dispatchEvent(new Event('fullscreenchange'));
+			resolveEntry();
+			await entry;
+			await waitForComponent();
+			expect(element.querySelector(':scope > button').textContent).toBe(
+				'Exit fullscreen',
+			);
+			expect(enter).not.toHaveBeenCalled();
+			document.exitFullscreen = vi.fn().mockResolvedValue(undefined);
+			document.dispatchEvent(
+				new KeyboardEvent('keydown', { key: 'Escape' }),
+			);
+			expect(document.exitFullscreen).toHaveBeenCalledOnce();
+			setFullscreenElement(null);
+			document.dispatchEvent(new Event('fullscreenchange'));
+			expect(exit).toHaveBeenCalledOnce();
+		});
+
 		it('reports unavailable fullscreen without changing the authored content', async () => {
 			await setupWrapper();
 			element.requestFullscreen = undefined;

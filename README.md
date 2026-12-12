@@ -291,6 +291,9 @@ Disconnecting invalidates pending requests for component feedback and setup:
 an old rejection cannot update a reconnected instance, emit its error event,
 or block its new controls. This does not cancel the browser's native fullscreen
 request; observed native transitions remain authoritative.
+If the native target is already fullscreen when setup resumes, the component
+restores its exit wording and Escape handling without manufacturing an entry
+event for a transition it did not observe.
 Direct-child media or wrapper insertion/removal rebuilds the enhancement;
 changes inside an unchanged nested wrapper are not watched for media replacement.
 In self mode, descendant changes do not rebuild the enhancement or replace

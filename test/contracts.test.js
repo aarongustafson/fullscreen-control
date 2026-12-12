@@ -9,13 +9,13 @@ it('trims block-edge margins inside demo sections', async () => {
 	);
 });
 
-it('documents replacement-string name substitution and null event payloads', async () => {
+it('documents literal name substitution and existing null event payloads', async () => {
 	const readme = await read('../README.md');
-	expect(readme).toContain('replacement string');
+	expect(readme).toContain('literal text');
 	expect(readme).toContain('$&');
 	const events = readme
 		.split('\n')
-		.filter((line) => line.startsWith('| `fullscreen-control:'));
+		.filter((line) => /^\| `fullscreen-control:(enter|exit)`/.test(line));
 	expect(events).toHaveLength(2);
 	for (const event of events) expect(event).toMatch(/\|\s*`null`\s*\|/);
 	const manifest = JSON.parse(await read('../custom-elements.json'));
@@ -25,9 +25,34 @@ it('documents replacement-string name substitution and null event payloads', asy
 	expect(
 		component.attributes.find((entry) => entry.name === 'button-text')
 			.description,
-	).toContain('replacement string');
-	for (const event of component.events)
+	).toContain('literal text');
+	for (const event of component.events.filter(
+		(event) => event.name !== 'fullscreen-control:error',
+	))
 		expect(event.description).toContain('detail is null');
+});
+
+it('authors permanent Code-first tabs on every full demo page', async () => {
+	for (const name of ['index', 'esm', 'unpkg']) {
+		const html = await read(`../demo/${name}.html`);
+		const template = globalThis.document.createElement('template');
+		template.innerHTML = html;
+		const document = template.content;
+		expect(html).toContain('id="demo-tabs-controls"');
+		for (const pair of document.querySelectorAll('.code-demo-pair')) {
+			const host = pair.querySelector(
+				':scope > tabbed-interface[data-demo-tabs]',
+			);
+			expect(host).not.toBeNull();
+			expect(host.getAttribute('presentation')).toBe('linear');
+			expect(
+				[...host.querySelectorAll(':scope > [data-demo-tab]')].map(
+					(heading) => heading.dataset.demoTab,
+				),
+			).toEqual(['code', 'live']);
+			expect(host.querySelector(':scope > .demo')).not.toBeNull();
+		}
+	}
 });
 
 it('describes the real light-DOM API and guarded registration', async () => {
@@ -53,6 +78,7 @@ it('describes the real light-DOM API and guarded registration', async () => {
 		['exit-text', 'exitText'],
 		['exit-label', 'exitLabel'],
 		['error-text', 'errorText'],
+		['error-message', 'errorMessage'],
 	]) {
 		expect(
 			component.attributes.find((entry) => entry.name === attribute)

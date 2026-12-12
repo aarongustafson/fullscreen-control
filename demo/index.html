@@ -27,6 +27,36 @@
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<div class="intro">
@@ -61,16 +91,18 @@
 					or audio.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							tabindex="0"
-							aria-label="Video example code"
-						><code><mark>&lt;fullscreen-control&gt;</mark>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Video example code"
+							><code><mark>&lt;fullscreen-control&gt;</mark>
   &lt;video src="./sample.mp4" controls
     width="320" height="180"
     aria-label="Moving circle"&gt;
@@ -80,25 +112,29 @@
 &lt;p&gt;Silent clip: a circle moves left to right
   across a rectangle; no audio.
   &lt;a href="./sample.mp4"&gt;Open the sample clip&lt;/a&gt;.&lt;/p&gt;</code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control>
-							<video
-								src="./sample.mp4"
-								controls
-								width="320"
-								height="180"
-								aria-label="Moving circle"
-							>
-								<a href="./sample.mp4">Open the sample clip</a>
-							</video>
-						</fullscreen-control>
-						<p>
-							Silent clip: a circle moves left to right across a
-							rectangle; no audio.
-							<a href="./sample.mp4">Open the sample clip</a>.
-						</p>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control>
+								<video
+									src="./sample.mp4"
+									controls
+									width="320"
+									height="180"
+									aria-label="Moving circle"
+								>
+									<a href="./sample.mp4"
+										>Open the sample clip</a
+									>
+								</video>
+							</fullscreen-control>
+							<p>
+								Silent clip: a circle moves left to right across
+								a rectangle; no audio.
+								<a href="./sample.mp4">Open the sample clip</a>.
+							</p>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="embedded-presentation">
@@ -112,16 +148,18 @@
 					any other permissions your embed needs.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							tabindex="0"
-							aria-label="Iframe example code"
-						><code><mark>&lt;fullscreen-control id="iframe-demo"&gt;</mark>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Iframe example code"
+							><code><mark>&lt;fullscreen-control id="iframe-demo"&gt;</mark>
   &lt;iframe src="./frame.html"
     title="Product presentation"
     width="320" height="180"
@@ -129,23 +167,25 @@
 <mark>&lt;/fullscreen-control&gt;</mark>
 &lt;p&gt;&lt;a href="./frame.html"&gt;Read the presentation&lt;/a&gt;
   outside the frame.&lt;/p&gt;</code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control id="iframe-demo">
-							<iframe
-								src="./frame.html"
-								title="Product presentation"
-								width="320"
-								height="180"
-								allow="fullscreen"
-								allowfullscreen
-							></iframe>
-						</fullscreen-control>
-						<p>
-							<a href="./frame.html">Read the presentation</a>
-							outside the frame.
-						</p>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control id="iframe-demo">
+								<iframe
+									src="./frame.html"
+									title="Product presentation"
+									width="320"
+									height="180"
+									allow="fullscreen"
+									allowfullscreen
+								></iframe>
+							</fullscreen-control>
+							<p>
+								<a href="./frame.html">Read the presentation</a>
+								outside the frame.
+							</p>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="wrapper-content">
@@ -159,43 +199,50 @@
 				</p>
 				<p>
 					Name the wrapper with <code>aria-label</code> or
-					<code>title</code>. Set <code>error-text</code> to explain
-					what someone can do if fullscreen fails. Entry from the
-					button focuses it inside fullscreen; exit returns focus to
-					it. Programmatic entry doesn’t move focus.
+					<code>title</code>. Set <code>error-message</code> to
+					explain what someone can do if fullscreen fails. Entry from
+					the button focuses it inside fullscreen; exit returns focus
+					to it. Programmatic entry doesn’t move focus.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							tabindex="0"
-							aria-label="Wrapper content example code"
-						><code><mark>&lt;fullscreen-control target="self"
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Wrapper content example code"
+							><code><mark>&lt;fullscreen-control target="self"
   aria-label="Product presentation"
-  error-text="Fullscreen is unavailable. Read the presentation here or follow the link."&gt;</mark>
+  error-message="Fullscreen is unavailable. Read the presentation here or follow the link."&gt;</mark>
   &lt;h3&gt;Product presentation&lt;/h3&gt;
   &lt;p&gt;Keep the presentation and its links together.&lt;/p&gt;
   &lt;a href="./frame.html"&gt;Read the full presentation&lt;/a&gt;
 <mark>&lt;/fullscreen-control&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control
-							id="content-demo"
-							target="self"
-							aria-label="Product presentation"
-							error-text="Fullscreen is unavailable. Read the presentation here or follow the link."
-						>
-							<h3>Product presentation</h3>
-							<p>Keep the presentation and its links together.</p>
-							<a href="./frame.html"
-								>Read the full presentation</a
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control
+								id="content-demo"
+								target="self"
+								aria-label="Product presentation"
+								error-message="Fullscreen is unavailable. Read the presentation here or follow the link."
 							>
-						</fullscreen-control>
-					</div>
+								<h3>Product presentation</h3>
+								<p>
+									Keep the presentation and its links
+									together.
+								</p>
+								<a href="./frame.html"
+									>Read the full presentation</a
+								>
+							</fullscreen-control>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="button-vocabulary">
@@ -207,37 +254,41 @@
 					is also the accessible name.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							tabindex="0"
-							aria-label="Button vocabulary example code"
-						><code><mark>&lt;fullscreen-control button-text="Watch fullscreen"&gt;</mark>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Button vocabulary example code"
+							><code><mark>&lt;fullscreen-control button-text="Watch fullscreen"&gt;</mark>
   &lt;video src="./sample.mp4" controls
 						    preload="none" width="320" height="180"
     aria-label="Moving circle"&gt;&lt;/video&gt;
 <mark>&lt;/fullscreen-control&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control button-text="Watch fullscreen">
-							<video
-								src="./sample.mp4"
-								controls
-								preload="none"
-								width="320"
-								height="180"
-								aria-label="Moving circle"
-							></video>
-						</fullscreen-control>
-						<p>
-							Silent clip: a circle moves left to right across a
-							rectangle; no audio.
-						</p>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control button-text="Watch fullscreen">
+								<video
+									src="./sample.mp4"
+									controls
+									preload="none"
+									width="320"
+									height="180"
+									aria-label="Moving circle"
+								></video>
+							</fullscreen-control>
+							<p>
+								Silent clip: a circle moves left to right across
+								a rectangle; no audio.
+							</p>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="japanese-labels">
@@ -250,88 +301,96 @@
 						the accessible name.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								tabindex="0"
-								aria-label="Japanese example code"
-							><code><mark>&lt;fullscreen-control lang="ja"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									lang="ja"
+									data-language="html"
+									tabindex="0"
+									aria-label="動画のコード"
+								><code><mark>&lt;fullscreen-control
   button-text="全画面表示"&gt;</mark>
   &lt;video src="./sample.mp4" controls
     preload="none" width="320" height="180"
     aria-label="円の動き"&gt;&lt;/video&gt;
 						<mark>&lt;/fullscreen-control&gt;</mark>
-						&lt;p lang="ja"&gt;音声のない動画：四角形の中を円が左から右へ移動します。&lt;/p&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<fullscreen-control
-								lang="ja"
-								button-text="全画面表示"
-							>
-								<video
-									src="./sample.mp4"
-									controls
-									preload="none"
-									width="320"
-									height="180"
-									aria-label="円の動き"
-								></video>
-							</fullscreen-control>
-							<p lang="ja">
-								音声のない動画：四角形の中を円が左から右へ移動します。
-							</p>
-						</div>
+						&lt;p&gt;音声のない動画：四角形の中を円が左から右へ移動します。&lt;/p&gt;</code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="実例" lang="ja">
+								<fullscreen-control button-text="全画面表示">
+									<video
+										src="./sample.mp4"
+										controls
+										preload="none"
+										width="320"
+										height="180"
+										aria-label="円の動き"
+									></video>
+								</fullscreen-control>
+								<p>
+									音声のない動画：四角形の中を円が左から右へ移動します。
+								</p>
+							</div>
+						</tabbed-interface>
 					</div>
 				</section>
 				<section id="japanese-wrapper">
 					<h3>Japanese entry, exit, and recovery text</h3>
 					<p>
 						In self mode, translate <code>exit-text</code> and
-						<code>error-text</code> as well as the entry button and
-						wrapper name. <code>{name}</code> uses the wrapper’s
+						<code>error-message</code> as well as the entry button
+						and wrapper name. <code>{name}</code> uses the wrapper’s
 						name here. The content language is Japanese.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								tabindex="0"
-								aria-label="Japanese wrapper example code"
-							><code><mark>&lt;fullscreen-control lang="ja" target="self"
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									lang="ja"
+									data-language="html"
+									tabindex="0"
+									aria-label="紹介のコード"
+								><code><mark>&lt;fullscreen-control target="self"
   aria-label="製品の紹介"
   button-text="{name}を全画面表示"
   exit-text="全画面表示を終了"
-  error-text="全画面表示を変更できません。ここで紹介を読めます。"&gt;</mark>
+  error-message="全画面表示を変更できません。ここで紹介を読めます。"&gt;</mark>
   &lt;h4&gt;製品の紹介&lt;/h4&gt;
   &lt;p&gt;紹介とリンクを一緒に表示します。&lt;/p&gt;
   &lt;a href="./frame.html" lang="en"&gt;Read the full presentation (English)&lt;/a&gt;
 <mark>&lt;/fullscreen-control&gt;</mark></code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<fullscreen-control
-								id="japanese-content-demo"
-								lang="ja"
-								target="self"
-								aria-label="製品の紹介"
-								button-text="{name}を全画面表示"
-								exit-text="全画面表示を終了"
-								error-text="全画面表示を変更できません。ここで紹介を読めます。"
-							>
-								<h4>製品の紹介</h4>
-								<p>紹介とリンクを一緒に表示します。</p>
-								<a href="./frame.html" lang="en"
-									>Read the full presentation (English)</a
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="実例" lang="ja">
+								<fullscreen-control
+									id="japanese-content-demo"
+									target="self"
+									aria-label="製品の紹介"
+									button-text="{name}を全画面表示"
+									exit-text="全画面表示を終了"
+									error-message="全画面表示を変更できません。ここで紹介を読めます。"
 								>
-							</fullscreen-control>
-						</div>
+									<h4>製品の紹介</h4>
+									<p>紹介とリンクを一緒に表示します。</p>
+									<a href="./frame.html" lang="en"
+										>Read the full presentation (English)</a
+									>
+								</fullscreen-control>
+							</div>
+						</tabbed-interface>
 					</div>
 				</section>
 			</section>
@@ -351,45 +410,49 @@
 						href="https://github.com/aarongustafson/fullscreen-control/blob/main/README.md#labels-and-localization"
 						>label reference</a
 					>
-					for defaults and the replacement-pattern limit on names
-					containing <code>$</code> sequences.
+					for defaults and localization details. Names containing
+					<code>$</code> sequences are inserted literally.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML"
-					>
-						<pre
-							tabindex="0"
-							aria-label="Named media example code"
-						><code><mark>&lt;fullscreen-control
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML"
+						>
+							<pre
+								tabindex="0"
+								aria-label="Named media example code"
+							><code><mark>&lt;fullscreen-control
   button-text="View {name} fullscreen"&gt;</mark>
   &lt;video src="./sample.mp4" controls
     preload="none" width="320" height="180"
     aria-label="Moving circle"&gt;&lt;/video&gt;
 <mark>&lt;/fullscreen-control&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control
-							id="named-demo"
-							button-text="View {name} fullscreen"
-						>
-							<video
-								src="./sample.mp4"
-								controls
-								preload="none"
-								width="320"
-								height="180"
-								aria-label="Moving circle"
-							></video>
-						</fullscreen-control>
-						<p>
-							Silent clip: a circle moves left to right across a
-							rectangle; no audio.
-						</p>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control
+								id="named-demo"
+								button-text="View {name} fullscreen"
+							>
+								<video
+									src="./sample.mp4"
+									controls
+									preload="none"
+									width="320"
+									height="180"
+									aria-label="Moving circle"
+								></video>
+							</fullscreen-control>
+							<p>
+								Silent clip: a circle moves left to right across
+								a rectangle; no audio.
+							</p>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="microlighter-example">
@@ -407,17 +470,19 @@
 					it isn’t a runtime dependency of fullscreen-control.
 				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML + JavaScript"
-						line-numbers
-					>
-						<pre
-							tabindex="0"
-							aria-label="MicroLighter composition example code"
-						><code>&lt;link rel="stylesheet"
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML + JavaScript"
+							line-numbers
+						>
+							<pre
+								tabindex="0"
+								aria-label="MicroLighter composition example code"
+							><code>&lt;link rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/github.css"&gt;
 &lt;script type="module"
   src="https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/micro-lighter-element.min.js"&gt;&lt;/script&gt;
@@ -435,45 +500,47 @@
 console.log(greet("world"));&lt;/code&gt;&lt;/pre&gt;
   &lt;/micro-lighter&gt;
 <mark>&lt;/fullscreen-control&gt;</mark></code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control
-							id="code-demo"
-							target="self"
-							aria-label="Greeting example"
-						>
-							<micro-lighter
-								language="javascript"
-								controls="copy"
-								line-numbers
-								data-syntax-theme="github"
-								data-label="JavaScript"
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control
+								id="code-demo"
+								target="self"
+								aria-label="Greeting example"
 							>
-								<pre
-									tabindex="0"
-									aria-label="Greeting code"
-								><code>function greet(name) {
+								<micro-lighter
+									language="javascript"
+									controls="copy"
+									line-numbers
+									data-syntax-theme="github"
+									data-label="JavaScript"
+								>
+									<pre
+										tabindex="0"
+										aria-label="Greeting code"
+									><code>function greet(name) {
   return `Hello, ${name}!`;
 }
 
 console.log(greet("world"));</code></pre>
-							</micro-lighter>
-						</fullscreen-control>
-						<p>
-							Copy uses MicroLighter’s clipboard behavior and
-							English labels. If clipboard access is blocked,
-							select the code and copy it manually. Use Tab to
-							reach Copy and the fullscreen button; Escape or Exit
-							fullscreen returns to this page.
-						</p>
-						<noscript
-							><p>
-								JavaScript is off. The code remains readable and
-								selectable without highlighting, line numbers,
-								or added controls.
-							</p></noscript
-						>
-					</div>
+								</micro-lighter>
+							</fullscreen-control>
+							<p>
+								Copy uses MicroLighter’s clipboard behavior and
+								English labels. If clipboard access is blocked,
+								select the code and copy it manually. Use Tab to
+								reach Copy and the fullscreen button; Escape or
+								Exit fullscreen returns to this page.
+							</p>
+							<noscript
+								><p>
+									JavaScript is off. The code remains readable
+									and selectable without highlighting, line
+									numbers, or added controls.
+								</p></noscript
+							>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="fullscreen-events">
@@ -485,18 +552,26 @@ console.log(greet("world"));</code></pre>
 					is not a live region; native fullscreen changes already
 					affect browser feedback.
 				</p>
+				<p>
+					<code>fullscreen-control:error</code> reports a failed
+					request. Use its action, caught error, and target to offer
+					your own localized recovery UI. A fulfilled method promise
+					is not proof that fullscreen changed.
+				</p>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML + JavaScript"
-						line-numbers
-					>
-						<pre
-							tabindex="0"
-							aria-label="Event example code"
-						><code><mark>&lt;fullscreen-control id="event-demo"&gt;</mark>
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML + JavaScript"
+							line-numbers
+						>
+							<pre
+								tabindex="0"
+								aria-label="Event example code"
+							><code><mark>&lt;fullscreen-control id="event-demo"&gt;</mark>
   &lt;video src="./sample.mp4" controls
     preload="none" width="320" height="180"
     aria-label="Moving circle"&gt;&lt;/video&gt;
@@ -508,7 +583,7 @@ console.log(greet("world"));</code></pre>
 &lt;script&gt;
   const eventDemo = document.getElementById('event-demo');
   const eventLogContent = document.getElementById('event-log-content');
-  for (const type of ['enter', 'exit']) {
+  for (const type of ['enter', 'exit', 'error']) {
     eventDemo.addEventListener(`fullscreen-control:${type}`, () =&gt; {
       const log = document.createElement('p');
       log.className = 'event';
@@ -519,27 +594,29 @@ console.log(greet("world"));</code></pre>
     });
   }
 &lt;/script&gt;</code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control id="event-demo">
-							<video
-								src="./sample.mp4"
-								controls
-								preload="none"
-								width="320"
-								height="180"
-								aria-label="Moving circle"
-							></video>
-						</fullscreen-control>
-						<p>
-							Silent clip: a circle moves left to right across a
-							rectangle; no audio.
-						</p>
-						<div class="event-log">
-							<p>Latest fullscreen events:</p>
-							<div id="event-log-content"></div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control id="event-demo">
+								<video
+									src="./sample.mp4"
+									controls
+									preload="none"
+									width="320"
+									height="180"
+									aria-label="Moving circle"
+								></video>
+							</fullscreen-control>
+							<p>
+								Silent clip: a circle moves left to right across
+								a rectangle; no audio.
+							</p>
+							<div class="event-log">
+								<p>Latest fullscreen events:</p>
+								<div id="event-log-content"></div>
+							</div>
 						</div>
-					</div>
+					</tabbed-interface>
 				</div>
 			</section>
 			<section class="demo-section" id="button-styling">
@@ -555,17 +632,19 @@ console.log(greet("world"));</code></pre>
 						remains.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML + CSS"
-							line-numbers
-						>
-							<pre
-								tabindex="0"
-								aria-label="Icon-only button example code"
-							><code>&lt;div class="demo"&gt;
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML + CSS"
+								line-numbers
+							>
+								<pre
+									tabindex="0"
+									aria-label="Icon-only button example code"
+								><code>&lt;div class="demo"&gt;
 <mark>&lt;fullscreen-control class="icon-only"
   button-text="⤢"
   button-label="View {name} fullscreen"&gt;</mark>
@@ -583,30 +662,33 @@ console.log(greet("world"));</code></pre>
   line-height: 1;
 }
 &lt;/style&gt;</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<fullscreen-control
-								class="icon-only"
-								button-text="⤢"
-								button-label="View {name} fullscreen"
-							>
-								<video
-									src="./sample.mp4"
-									controls
-									preload="none"
-									width="320"
-									height="180"
-									aria-label="Moving circle"
-								></video>
-							</fullscreen-control>
-							<p>
-								The diagonal arrow opens the clip in fullscreen.
-							</p>
-							<p>
-								Silent clip: a circle moves left to right across
-								a rectangle; no audio.
-							</p>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<fullscreen-control
+									class="icon-only"
+									button-text="⤢"
+									button-label="View {name} fullscreen"
+								>
+									<video
+										src="./sample.mp4"
+										controls
+										preload="none"
+										width="320"
+										height="180"
+										aria-label="Moving circle"
+									></video>
+								</fullscreen-control>
+								<p>
+									The diagonal arrow opens the clip in
+									fullscreen.
+								</p>
+								<p>
+									Silent clip: a circle moves left to right
+									across a rectangle; no audio.
+								</p>
+							</div>
+						</tabbed-interface>
 					</div>
 				</section>
 				<section id="custom-colors">
@@ -618,16 +700,18 @@ console.log(greet("world"));</code></pre>
 						background when adapting it.
 					</p>
 					<div class="code-demo-pair">
-						<micro-lighter
-							class="code-panel"
-							language="css"
-							controls="copy"
-							data-label="CSS"
-						>
-							<pre
-								tabindex="0"
-								aria-label="Custom styling example code"
-							><code>.demo .custom-style &gt; button {
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="css"
+								controls="copy"
+								data-label="CSS"
+							>
+								<pre
+									tabindex="0"
+									aria-label="Custom styling example code"
+								><code>.demo .custom-style &gt; button {
   background: #a63232;
   color: #ffffff;
   border: 1px solid currentColor;
@@ -637,23 +721,25 @@ console.log(greet("world"));</code></pre>
 .demo .custom-style &gt; button:hover {
   background: #8d2828;
 }</code></pre>
-						</micro-lighter>
-						<div class="demo" data-demo-label="Live example">
-							<fullscreen-control class="custom-style">
-								<video
-									src="./sample.mp4"
-									controls
-									preload="none"
-									width="320"
-									height="180"
-									aria-label="Moving circle"
-								></video>
-							</fullscreen-control>
-							<p>
-								Silent clip: a circle moves left to right across
-								a rectangle; no audio.
-							</p>
-						</div>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<fullscreen-control class="custom-style">
+									<video
+										src="./sample.mp4"
+										controls
+										preload="none"
+										width="320"
+										height="180"
+										aria-label="Moving circle"
+									></video>
+								</fullscreen-control>
+								<p>
+									Silent clip: a circle moves left to right
+									across a rectangle; no audio.
+								</p>
+							</div>
+						</tabbed-interface>
 					</div>
 				</section>
 			</section>
@@ -667,7 +753,7 @@ console.log(greet("world"));</code></pre>
 				</p>
 				<p>
 					Fullscreen failures are logged to the console. Self mode
-					also shows <code>error-text</code> in a status region,
+					also shows <code>error-message</code> in a status region,
 					leaving the content and retry button available. No CSS
 					“fullscreen” substitute is applied. Keep the media and
 					direct links usable, and provide localized recovery
@@ -696,7 +782,7 @@ console.log(greet("world"));</code></pre>
 			const eventDemo = document.getElementById('event-demo');
 			const eventLogContent =
 				document.getElementById('event-log-content');
-			for (const type of ['enter', 'exit']) {
+			for (const type of ['enter', 'exit', 'error']) {
 				eventDemo.addEventListener(`fullscreen-control:${type}`, () => {
 					const log = document.createElement('p');
 					log.className = 'event';

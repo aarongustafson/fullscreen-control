@@ -53,7 +53,7 @@ test('plain authored content introduces self mode before optional code compositi
 	expect(controls[0].querySelector('h3, h4')).not.toBeNull();
 	expect(controls[0].querySelector('a[href="./frame.html"]')).not.toBeNull();
 	expect(controls[0].getAttribute('aria-label')).toBeTruthy();
-	expect(controls[0].getAttribute('error-text')).toBeTruthy();
+	expect(controls[0].getAttribute('error-message')).toBeTruthy();
 	expect(
 		page.getElementById('microlighter-example').querySelector('#code-demo'),
 	).not.toBeNull();
@@ -62,25 +62,29 @@ test('plain authored content introduces self mode before optional code compositi
 test('the Japanese wrapper authors entry, exit, and recovery wording in its content language', async () => {
 	const page = await readPage('index.html');
 	const host = page.querySelector(
-		'.demo fullscreen-control[lang="ja"][target="self"]',
+		'.demo[lang="ja"] fullscreen-control[target="self"]',
 	);
 	expect(host).not.toBeNull();
 	for (const name of [
 		'aria-label',
 		'button-text',
 		'exit-text',
-		'error-text',
+		'error-message',
 	]) {
 		expect(host.getAttribute(name)).toMatch(/[ぁ-んァ-ン一-龯]/);
 	}
 	const snippet = host
 		.closest('.code-demo-pair')
 		.firstElementChild.querySelector('code').textContent;
+	expect(host.closest('.code-demo-pair').querySelector('pre').lang).toBe(
+		'ja',
+	);
+	expect(snippet).not.toContain('lang="ja"');
 	for (const name of [
 		'aria-label',
 		'button-text',
 		'exit-text',
-		'error-text',
+		'error-message',
 	]) {
 		expect(snippet).toContain(`${name}="${host.getAttribute(name)}"`);
 	}

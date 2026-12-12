@@ -20,6 +20,7 @@ export default [
 			'demo/**',
 			'playwright-report/**',
 			'test-results/**',
+			'test/**/*.ts',
 		],
 	},
 	{

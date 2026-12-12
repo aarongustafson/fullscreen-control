@@ -9,6 +9,10 @@
 	],
 	"author": "Aaron Gustafson <aaron@easy-designs.net> (https://www.aaron-gustafson.com/)",
 	"license": "MIT",
+	"funding": {
+		"type": "github",
+		"url": "https://github.com/sponsors/aarongustafson"
+	},
 	"homepage": "https://github.com/aarongustafson/fullscreen-control#readme",
 	"repository": {
 		"type": "git",
@@ -32,6 +36,7 @@
 			"import": "./fullscreen-control.js"
 		},
 		"./define.js": {
+			"types": "./define.d.ts",
 			"import": "./define.js"
 		},
 		"./custom-elements.json": "./custom-elements.json"
@@ -40,6 +45,7 @@
 		"fullscreen-control.js",
 		"fullscreen-control.d.ts",
 		"define.js",
+		"define.d.ts",
 		"index.js",
 		"custom-elements.json",
 		"README.md",
@@ -52,6 +58,7 @@
 		"test": "vitest",
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",
+		"test:types": "tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext test/types.ts && tsc --noEmit --strict --target es2022 --module nodenext --moduleResolution nodenext test/types-registration.ts",
 		"test:coverage": "vitest run --coverage",
 		"test:browser": "playwright test",
 		"demo:check": "node scripts/check-demo-shared.js",
@@ -65,6 +72,7 @@
 		"postversion": "git push --follow-tags"
 	},
 	"devDependencies": {
+		"@aarongustafson/tabbed-interface": "3.2.0",
 		"@playwright/test": "^1.64.0",
 		"@open-wc/eslint-config": "^13.1.0",
 		"@testing-library/dom": "^10.4.2",
@@ -76,6 +84,7 @@
 		"happy-dom": "^21.0.4",
 		"microlighter": "2.2.0",
 		"prettier": "^3.9.9",
+		"typescript": "7.0.2",
 		"vitest": "^5.0.5"
 	},
 	"publishConfig": {

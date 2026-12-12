@@ -24,6 +24,36 @@
 				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
 			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden
+				data-code-label="Code"
+				data-live-label="Live example"
+				data-on-label="On"
+				data-off-label="Off"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Use tabs for examples"
+				>
+					Use tabs for examples
+					<span data-tabs-state aria-hidden="true">Off</span>
+				</button>
+				<p>
+					Your choice is saved for other component demos on this site
+					that support tabs.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden
+				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
+				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
+			></p>
 		</header>
 		<main id="main" tabindex="-1">
 			<p>
@@ -55,16 +85,18 @@
 			<section class="demo-section" id="automatic-registration">
 				<h2>Automatic registration</h2>
 				<div class="code-demo-pair">
-					<micro-lighter
-						class="code-panel"
-						language="html"
-						controls="copy"
-						data-label="HTML + JavaScript"
-					>
-						<pre
-							tabindex="0"
-							aria-label="unpkg import example code"
-						><code><mark>&lt;script type="module"&gt;
+					<tabbed-interface data-demo-tabs presentation="linear">
+						<h3 data-demo-tab="code" hidden>Code</h3>
+						<micro-lighter
+							class="code-panel"
+							language="html"
+							controls="copy"
+							data-label="HTML + JavaScript"
+						>
+							<pre
+								tabindex="0"
+								aria-label="unpkg import example code"
+							><code><mark>&lt;script type="module"&gt;
   import 'https://unpkg.com/@aarongustafson/fullscreen-control@latest/define.js?module';
 &lt;/script&gt;</mark>
 <mark>&lt;fullscreen-control button-text="Watch fullscreen"&gt;</mark>
@@ -75,24 +107,26 @@
 &lt;p&gt;Silent clip: a circle moves left to right
   across a rectangle; no audio.
   &lt;a href="./sample.mp4"&gt;Open the sample clip&lt;/a&gt;.&lt;/p&gt;</code></pre>
-					</micro-lighter>
-					<div class="demo" data-demo-label="Live example">
-						<fullscreen-control button-text="Watch fullscreen"
-							><video
-								src="./sample.mp4"
-								controls
-								preload="metadata"
-								width="320"
-								height="180"
-								aria-label="Moving circle"
-							></video
-						></fullscreen-control>
-						<p>
-							Silent clip: a circle moves left to right across a
-							rectangle; no audio.
-							<a href="./sample.mp4">Open the sample clip</a>.
-						</p>
-					</div>
+						</micro-lighter>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Live example">
+							<fullscreen-control button-text="Watch fullscreen"
+								><video
+									src="./sample.mp4"
+									controls
+									preload="metadata"
+									width="320"
+									height="180"
+									aria-label="Moving circle"
+								></video
+							></fullscreen-control>
+							<p>
+								Silent clip: a circle moves left to right across
+								a rectangle; no audio.
+								<a href="./sample.mp4">Open the sample clip</a>.
+							</p>
+						</div>
+					</tabbed-interface>
 				</div>
 			</section>
 		</main>

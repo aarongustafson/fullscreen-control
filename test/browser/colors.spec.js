@@ -2,6 +2,12 @@ import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { readDemoStyles, serveDemo } from './demo-fixture.js';
 
+test.beforeEach(async ({ page }) => {
+	await page.addInitScript(() => {
+		localStorage.setItem('web-component-demo-tabs', 'off');
+	});
+});
+
 const read = (path) =>
 	readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
 const source = await read('fullscreen-control.js');
@@ -174,7 +180,9 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 				block.locator(':scope > h2, :scope > h3'),
 			).toBeInViewport();
 			await expect(
-				block.locator(':scope > .code-demo-pair > .demo'),
+				block.locator(
+					':scope > .code-demo-pair > tabbed-interface[data-demo-tabs] > .demo',
+				),
 			).toBeVisible();
 		}
 	});
@@ -217,7 +225,9 @@ test('Japanese wrapper uses authored names and literal recovery feedback without
 	const host = page.locator('#japanese-content-demo');
 	const button = host.locator(':scope > button');
 	await expect(button).toHaveAccessibleName('製品の紹介を全画面表示');
-	await expect(host).toHaveAttribute('lang', 'ja');
+	expect(await host.evaluate((node) => node.closest('[lang]').lang)).toBe(
+		'ja',
+	);
 	const text = await host.locator('h4').textContent();
 	await host.evaluate((host) => {
 		host.requestFullscreen = () =>
@@ -226,7 +236,7 @@ test('Japanese wrapper uses authored names and literal recovery feedback without
 	await button.focus();
 	await page.keyboard.press('Enter');
 	await expect(host.getByRole('status')).toHaveText(
-		await host.getAttribute('error-text'),
+		await host.getAttribute('error-message'),
 	);
 	await expect(button).toBeEnabled();
 	await expect(button).toBeFocused();
@@ -741,18 +751,14 @@ test('labels, associations, HTML-safe content, and lifecycle cleanup remain nati
 	await expect(page.locator('#fullscreen-control-styles')).toHaveCount(1);
 });
 
-test('name substitution retains existing replacement-string semantics without parsing HTML', async ({
+test('name substitution inserts replacement sequences literally without parsing HTML', async ({
 	page,
 }) => {
 	await demo(page);
 	for (const selector of ['#named-demo', '.icon-only']) {
 		const host = page.locator(selector);
-		for (const [name, expected] of [
-			['$&', 'View {name} fullscreen'],
-			['$$', 'View $ fullscreen'],
-			['$`', 'View View  fullscreen'],
-			["$'", 'View  fullscreen fullscreen'],
-		]) {
+		for (const name of ['$&', '$$', '$`', "$'", '<img src=x>']) {
+			const expected = `View ${name} fullscreen`;
 			await host
 				.locator('video')
 				.evaluate(
@@ -763,6 +769,7 @@ test('name substitution retains existing replacement-string semantics without pa
 			await expect(host.locator('button')).toHaveText(
 				selector === '.icon-only' ? '⤢' : expected,
 			);
+			await expect(host.locator('button img')).toHaveCount(0);
 		}
 	}
 });
@@ -974,7 +981,7 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 		await page.keyboard.press('Enter');
 		await expect(page.locator('main')).toBeFocused();
 		const panels = page.locator(
-			'.code-demo-pair > :is(pre, micro-lighter)',
+			'.code-demo-pair > tabbed-interface[data-demo-tabs] > :is(pre, micro-lighter)',
 		);
 		expect(await panels.count()).toBeGreaterThan(0);
 		for (const panel of await panels.all()) {
@@ -1063,7 +1070,9 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 		});
 		for (const pair of await page.locator('.code-demo-pair').all()) {
 			const code = await pair
-				.locator(':scope > micro-lighter')
+				.locator(
+					':scope > tabbed-interface[data-demo-tabs] > micro-lighter',
+				)
 				.boundingBox();
 			const live = await pair.locator('.demo').boundingBox();
 			expect(code.x + code.width).toBeLessThanOrEqual(live.x);

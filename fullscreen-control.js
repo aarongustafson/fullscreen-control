@@ -9,9 +9,11 @@
  * @attr {string} exit-text - Visible exit button text in self mode (default: "Exit fullscreen"). Supports {name}.
  * @attr {string} exit-label - Optional exit button aria-label in self mode. Supports {name}.
  * @attr {string} error-text - Localized failure feedback in self mode.
+ * @attr {string} error-message - Localized failure feedback; takes precedence over error-text.
  *
  * @fires fullscreen-control:enter - Fired when entering fullscreen mode
  * @fires fullscreen-control:exit - Fired when exiting fullscreen mode
+ * @fires fullscreen-control:error - Fired after a current fullscreen request fails
  *
  * @cssprop --fullscreen-control-button-inset-block-start - Block-start position of the button (default: 0.5rem)
  * @cssprop --fullscreen-control-button-inset-inline-end - Inline-end position of the button (default: 0.5rem)
@@ -27,6 +29,7 @@ export class FullscreenControlElement extends HTMLElement {
 			'exit-text',
 			'exit-label',
 			'error-text',
+			'error-message',
 		];
 	}
 
@@ -102,6 +105,7 @@ export class FullscreenControlElement extends HTMLElement {
 		this._fullscreenChangeAbortController = null;
 		this._isFullscreenActive = false;
 		this._pendingEntryRequests = 0;
+		this._connection = null;
 		this._deferredSetup = false;
 		this._handleEscape = this._handleEscape.bind(this);
 		this._handleFullscreenChange = this._handleFullscreenChange.bind(this);
@@ -109,18 +113,23 @@ export class FullscreenControlElement extends HTMLElement {
 	}
 
 	connectedCallback() {
+		this._connection = Symbol();
 		this._upgradeProperty('buttonText');
 		this._upgradeProperty('buttonLabel');
 		this._upgradeProperty('target');
 		this._upgradeProperty('exitText');
 		this._upgradeProperty('exitLabel');
 		this._upgradeProperty('errorText');
+		this._upgradeProperty('errorMessage');
 		this._ensureHostAttributes();
 		this._setupMutationObserver();
 		this._scheduleSetup();
 	}
 
 	disconnectedCallback() {
+		this._connection = null;
+		this._pendingEntryRequests = 0;
+		this._deferredSetup = false;
 		this._cancelScheduledSetup();
 		this._teardownMutationObserver();
 		this._cleanup();
@@ -146,8 +155,12 @@ export class FullscreenControlElement extends HTMLElement {
 				}
 				break;
 			case 'error-text':
-				if (this._status?.textContent) {
-					this._status.textContent = this.errorText;
+			case 'error-message':
+				if (
+					this._status?.textContent &&
+					this._status.textContent !== this.errorMessage
+				) {
+					this._status.textContent = this.errorMessage;
 				}
 				break;
 			default:
@@ -206,6 +219,14 @@ export class FullscreenControlElement extends HTMLElement {
 		this._reflectStringAttribute('error-text', value);
 	}
 
+	get errorMessage() {
+		return this.getAttribute('error-message') || this.errorText;
+	}
+
+	set errorMessage(value) {
+		this._reflectStringAttribute('error-message', value);
+	}
+
 	_getTargetName() {
 		if (!this._target) {
 			return '';
@@ -221,7 +242,7 @@ export class FullscreenControlElement extends HTMLElement {
 
 	_replaceNameToken(text) {
 		const name = this._getTargetName();
-		return text.replace(/\{name\}/g, name);
+		return text.replace(/\{name\}/g, () => name);
 	}
 
 	_updateButtonText() {
@@ -276,6 +297,11 @@ export class FullscreenControlElement extends HTMLElement {
 		}
 		this._observeTargetAttributes();
 		this._startFullscreenObserver();
+		if (this._isFullscreen()) {
+			this._isFullscreenActive = true;
+			this._updateButtonText();
+			document.addEventListener('keydown', this._handleEscape);
+		}
 		return true;
 	}
 
@@ -724,11 +750,22 @@ export class FullscreenControlElement extends HTMLElement {
 	_reportError(action, error) {
 		console.error(`Error ${action} fullscreen:`, error);
 		if (this._status) {
-			this._status.textContent = this.errorText;
+			this._status.textContent = this.errorMessage;
 		}
 		if (!this._isFullscreen()) {
 			this._shouldReturnFocus = false;
 		}
+		this.dispatchEvent(
+			new CustomEvent('fullscreen-control:error', {
+				bubbles: true,
+				composed: true,
+				detail: {
+					action: action === 'entering' ? 'enter' : 'exit',
+					error,
+					target: this._target,
+				},
+			}),
+		);
 	}
 
 	/**
@@ -743,27 +780,33 @@ export class FullscreenControlElement extends HTMLElement {
 		}
 
 		this._clearError();
+		const connection = this._connection;
+		const target = this._target;
 		this._pendingEntryRequests += 1;
 		try {
-			if (this._target.requestFullscreen) {
-				await this._target.requestFullscreen();
-			} else if (this._target.webkitRequestFullscreen) {
-				await this._target.webkitRequestFullscreen();
-			} else if (this._target.mozRequestFullScreen) {
-				await this._target.mozRequestFullScreen();
+			if (target.requestFullscreen) {
+				await target.requestFullscreen();
+			} else if (target.webkitRequestFullscreen) {
+				await target.webkitRequestFullscreen();
+			} else if (target.mozRequestFullScreen) {
+				await target.mozRequestFullScreen();
 			} else {
 				throw new Error('Fullscreen API is unavailable.');
 			}
 		} catch (error) {
-			this._reportError('entering', error);
+			if (this._connection === connection && this._target === target) {
+				this._reportError('entering', error);
+			}
 		} finally {
-			this._pendingEntryRequests -= 1;
-			if (
-				this._pendingEntryRequests === 0 &&
-				this._deferredSetup &&
-				!this._isFullscreen()
-			) {
-				this._scheduleSetup();
+			if (this._connection === connection) {
+				this._pendingEntryRequests -= 1;
+				if (
+					this._pendingEntryRequests === 0 &&
+					this._deferredSetup &&
+					!this._isFullscreen()
+				) {
+					this._scheduleSetup();
+				}
 			}
 		}
 	}
@@ -776,6 +819,8 @@ export class FullscreenControlElement extends HTMLElement {
 			return;
 		}
 		this._clearError();
+		const connection = this._connection;
+		const target = this._target;
 		try {
 			if (document.exitFullscreen) {
 				await document.exitFullscreen();
@@ -787,7 +832,9 @@ export class FullscreenControlElement extends HTMLElement {
 				throw new Error('Fullscreen exit API is unavailable.');
 			}
 		} catch (error) {
-			this._reportError('exiting', error);
+			if (this._connection === connection && this._target === target) {
+				this._reportError('exiting', error);
+			}
 		}
 	}
 

@@ -69,6 +69,14 @@
 							"default": "'Unable to change fullscreen. Try again or use the browser controls.'"
 						},
 						{
+							"kind": "field",
+							"name": "errorMessage",
+							"type": { "text": "string" },
+							"description": "Effective failure message: nonempty error-message, then legacy errorText and its default. Updates visible feedback in place.",
+							"attribute": "error-message",
+							"reflects": true
+						},
+						{
 							"kind": "method",
 							"name": "enterFullscreen",
 							"return": {
@@ -101,6 +109,13 @@
 					],
 					"events": [
 						{
+							"name": "fullscreen-control:error",
+							"type": {
+								"text": "CustomEvent<{ action: 'enter' | 'exit'; error: unknown; target: Element }>"
+							},
+							"description": "A current connected target's entry or exit request failed, including unavailable APIs. Dispatched after console/status feedback; bubbles and is composed, not cancelable. Does not change existing method fulfillment semantics. Stale requests from prior connections do not notify."
+						},
+						{
 							"name": "fullscreen-control:enter",
 							"type": {
 								"text": "CustomEvent"
@@ -116,6 +131,12 @@
 						}
 					],
 					"attributes": [
+						{
+							"name": "error-message",
+							"fieldName": "errorMessage",
+							"type": { "text": "string" },
+							"description": "Preferred plain-text failure message in self mode. A nonempty value takes precedence over error-text; missing/empty values fall back to errorText. Setting errorMessage to null, undefined or empty removes this attribute. Existing feedback updates in place."
+						},
 						{
 							"name": "target",
 							"fieldName": "target",
@@ -150,7 +171,7 @@
 							"type": {
 								"text": "string"
 							},
-							"description": "Visible button text. Each {name} token uses the target's first nonempty aria-label or title, or an empty string. Names use String.replace replacement string semantics, including special $ sequences; resolved output is inserted as text, not HTML. Missing or empty text uses the default.",
+							"description": "Visible button text. Each {name} token uses the target's first nonempty aria-label or title, or an empty string. Names are inserted as literal text, including special $ sequences, never HTML. Missing or empty text uses the default.",
 							"default": "'View fullscreen'"
 						},
 						{

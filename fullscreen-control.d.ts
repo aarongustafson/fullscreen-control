@@ -28,7 +28,8 @@ export class FullscreenControlElement extends HTMLElement {
 	/** Visible failure feedback in self mode; inserted as plain text. */
 	errorText: string;
 	/** Failure feedback; takes precedence over errorText. */
-	errorMessage: string;
+	get errorMessage(): string;
+	set errorMessage(value: string | null | undefined);
 
 	/** Programmatically enters fullscreen mode. */
 	enterFullscreen(): Promise<void>;

@@ -6,6 +6,8 @@ import {
 
 const element = new FullscreenControlElement();
 element.errorMessage = 'Try native controls.';
+element.errorMessage = null;
+element.errorMessage = undefined;
 element.errorText = 'Legacy message';
 element.target = 'self';
 const entered: (event: CustomEvent<void>) => void = (

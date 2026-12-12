@@ -103,6 +103,7 @@ The bundled TypeScript declarations retain the string-valued public API.
 `errorText` still reads the legacy attribute and its default; `errorMessage`
 reads the effective message. Changing either attribute updates visible failure
 feedback without replacing the button or status region.
+An overridden legacy value does not rewrite unchanged live-region text.
 
 Every `{name}` token uses the media’s first nonempty `aria-label` or `title`,
 then an empty string. This is not a full accessible-name calculation:

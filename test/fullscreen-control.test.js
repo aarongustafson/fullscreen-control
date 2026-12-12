@@ -345,8 +345,10 @@ describe('FullscreenControlElement', () => {
 					'Impossible de passer en plein écran.',
 				);
 				expect(status.textContent).toBe(element.errorMessage);
+				const messageNode = status.firstChild;
 				element.errorText = 'Updated legacy message';
 				expect(status.textContent).toBe(element.errorMessage);
+				expect(status.firstChild).toBe(messageNode);
 				element.removeAttribute('error-message');
 				expect(status.textContent).toBe('Updated legacy message');
 				expect(element.querySelector('[role="status"]')).toBe(status);

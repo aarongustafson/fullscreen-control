@@ -156,7 +156,10 @@ export class FullscreenControlElement extends HTMLElement {
 				break;
 			case 'error-text':
 			case 'error-message':
-				if (this._status?.textContent) {
+				if (
+					this._status?.textContent &&
+					this._status.textContent !== this.errorMessage
+				) {
 					this._status.textContent = this.errorMessage;
 				}
 				break;

@@ -1,6 +1,6 @@
 {
 	"name": "@aarongustafson/fullscreen-control",
-	"version": "2.0.7",
+	"version": "2.1.0",
 	"description": "Fullscreen controls for video, embedded content, or an authored wrapper.",
 	"keywords": [
 		"html",

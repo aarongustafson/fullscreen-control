@@ -132,6 +132,24 @@
 					],
 					"attributes": [
 						{
+							"name": "title",
+							"type": { "text": "string" },
+							"inheritedFrom": {
+								"name": "HTMLElement",
+								"package": "global:"
+							},
+							"description": "Native host attribute used as the fallback {name} token source in target=self mode. Each token uses the target's first truthy aria-label, then title, otherwise an empty string. Empty strings fall through; whitespace is not trimmed. Values are substituted as literal text, not HTML or replacement patterns. This is not a full accessible-name calculation: aria-labelledby and ancestor naming attributes are not consulted. In media mode, these inputs belong to the selected descendant video/iframe, not the host. Changes to the target's aria-label or title queue button text and label updates."
+						},
+						{
+							"name": "aria-label",
+							"type": { "text": "string" },
+							"inheritedFrom": {
+								"name": "ARIAMixin",
+								"package": "global:"
+							},
+							"description": "Native ARIAMixin attribute (included by Element) used as the preferred host {name} token source in target=self mode. Each token uses the target's first truthy aria-label, then title, otherwise an empty string. Empty strings fall through; whitespace is not trimmed. Values are substituted as literal text, not HTML or replacement patterns. This is not a full accessible-name calculation: aria-labelledby and ancestor naming attributes are not consulted. In media mode, these inputs belong to the selected descendant video/iframe, not the host. Changes to the target's aria-label or title queue button text and label updates."
+						},
+						{
 							"name": "error-message",
 							"fieldName": "errorMessage",
 							"type": { "text": "string" },
@@ -171,7 +189,7 @@
 							"type": {
 								"text": "string"
 							},
-							"description": "Visible button text. Each {name} token uses the target's first nonempty aria-label or title, or an empty string. Names are inserted as literal text, including special $ sequences, never HTML. Missing or empty text uses the default.",
+							"description": "Visible button text. Each {name} token uses the target's first truthy aria-label, then title, otherwise an empty string. Empty strings fall through; whitespace is not trimmed. The target is the host in target=self mode, or the selected descendant video/iframe in media mode. This is not a full accessible-name calculation: aria-labelledby and ancestor naming attributes are not consulted. Names are inserted as literal text, including special $ sequences, never HTML. Missing or empty text uses the default.",
 							"default": "'View fullscreen'"
 						},
 						{

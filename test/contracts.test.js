@@ -3,6 +3,47 @@ import { it, expect } from 'vitest';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
+it.each([
+	['title', 'HTMLElement'],
+	['aria-label', 'ARIAMixin'],
+])(
+	'documents native %s as a self-mode token source from %s',
+	async (name, nativeInterface) => {
+		const manifest = JSON.parse(await read('../custom-elements.json'));
+		const component = manifest.modules.find(
+			(entry) => entry.path === 'fullscreen-control.js',
+		).declarations[0];
+		const attribute = component.attributes.find(
+			(entry) => entry.name === name,
+		);
+		expect(attribute).toMatchObject({
+			name,
+			type: { text: 'string' },
+			inheritedFrom: { name: nativeInterface, package: 'global:' },
+		});
+		expect(attribute).not.toHaveProperty('fieldName');
+		expect(component.members.some((entry) => entry.name === name)).toBe(
+			false,
+		);
+		for (const detail of [
+			'target=self',
+			'host',
+			'first truthy aria-label, then title, otherwise an empty string',
+			'Empty strings fall through',
+			'whitespace is not trimmed',
+			'literal text',
+			'not HTML',
+			'aria-labelledby',
+			'ancestor',
+			'media mode',
+			'descendant',
+			'queue',
+		]) {
+			expect(attribute.description).toContain(detail);
+		}
+	},
+);
+
 it('trims block-edge margins inside demo sections', async () => {
 	expect(await read('../demo/demo-shell.css')).toMatch(
 		/\.demo-section(?:,\s*\.api-reference)?\s*\{[^}]*\bmargin-trim:\s*block;/,

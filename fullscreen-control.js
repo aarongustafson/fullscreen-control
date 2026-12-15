@@ -1,10 +1,21 @@
 /**
  * FullscreenControlElement - Fullscreen controls for media or an authored wrapper.
  *
+ * Each {name} token uses the target's first truthy aria-label, then title,
+ * otherwise an empty string. Empty strings fall through; whitespace is not
+ * trimmed. Values are substituted as literal text, not HTML or replacement
+ * patterns. This is not a full accessible-name calculation: aria-labelledby
+ * and ancestor naming attributes are not consulted. In target=self mode,
+ * these are native host attributes; in media mode, they belong to the selected
+ * descendant video/iframe, not the host. Changes to the target's aria-label
+ * or title queue button text and label updates.
+ *
  * @element fullscreen-control
  *
- * @attr {string} button-text - The visible text for the fullscreen button (default: "View fullscreen"). Use {name} to inject the accessible name of the video/iframe.
- * @attr {string} button-label - Optional aria-label for the fullscreen button. Use {name} to inject the accessible name of the video/iframe. If not set, uses button-text.
+ * @attr {string} button-text - The visible text for the fullscreen button (default: "View fullscreen"). Supports {name} using the target's aria-label/title token source described above.
+ * @attr {string} button-label - Optional aria-label for the fullscreen button. Supports the same {name} substitution as button-text. If not set, uses button-text.
+ * @attr {string} title - Native HTMLElement attribute; fallback host {name} source in target=self mode, as described above.
+ * @attr {string} aria-label - Native ARIAMixin attribute (included by Element); preferred host {name} source in target=self mode, as described above.
  * @attr {"media"|"self"} target - Fullscreen the first video/iframe (default), or this wrapper and all its controls.
  * @attr {string} exit-text - Visible exit button text in self mode (default: "Exit fullscreen"). Supports {name}.
  * @attr {string} exit-label - Optional exit button aria-label in self mode. Supports {name}.
@@ -232,7 +243,7 @@ export class FullscreenControlElement extends HTMLElement {
 			return '';
 		}
 
-		// Try aria-label first, then title, then empty string
+		// Use truthy target attributes, not a full accessible-name calculation.
 		return (
 			this._target.getAttribute('aria-label') ||
 			this._target.getAttribute('title') ||

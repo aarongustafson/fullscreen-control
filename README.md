@@ -105,12 +105,16 @@ reads the effective message. Changing either attribute updates visible failure
 feedback without replacing the button or status region.
 An overridden legacy value does not rewrite unchanged live-region text.
 
-Every `{name}` token uses the media’s first nonempty `aria-label` or `title`,
-then an empty string. This is not a full accessible-name calculation:
-`aria-labelledby`, captions, and other native naming sources are not consulted.
+Every `{name}` token uses the target’s first truthy `aria-label`, then `title`,
+otherwise an empty string. Empty strings fall through; whitespace is not trimmed.
+This is not a full accessible-name calculation: `aria-labelledby`, ancestor
+naming attributes, captions, and other native naming sources are not consulted.
 Names are inserted as literal text, not parsed as HTML or interpreted as
 replacement patterns. Values such as `$&` or `$$` remain unchanged.
-In self mode, `{name}` uses the host’s `aria-label` or `title`, not a descendant.
+In self mode, these are the host’s native `aria-label` and `title` attributes,
+not a descendant’s. In media mode, they belong to the selected descendant
+video or iframe, not the host. Changes to the target’s `aria-label` or `title`
+queue button text and label updates.
 The entry and exit labels are separate; an entry `button-label` is not reused
 for the exit action.
 

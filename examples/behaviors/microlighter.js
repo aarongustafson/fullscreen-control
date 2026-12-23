@@ -25,10 +25,13 @@ export function mount(root) {
 		failed(new Error('The MicroLighter example theme could not load.'));
 	theme.addEventListener('error', themeFailed);
 	root.ownerDocument.head.appendChild(theme);
-	if (!customElements.get('micro-lighter'))
-		import('https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/micro-lighter-element.min.js').catch(
-			failed,
-		);
+	// The element swallows grammar failures, so preload its required grammar.
+	import('https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/grammars/javascript.js')
+		.then(async () => {
+			if (!active || customElements.get('micro-lighter')) return;
+			await import('https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/micro-lighter-element.min.js');
+		})
+		.catch(failed);
 	return () => {
 		active = false;
 		theme.removeEventListener('error', themeFailed);

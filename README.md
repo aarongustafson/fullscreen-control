@@ -339,8 +339,9 @@ generated demo HTML or styles directly; see the [authoring guide](./examples/REA
 stages the public site under `_site/` without deploying it.
 
 On full demo pages, the shared loader owns MicroLighter’s registration and
-themes. The composition example supplies its own optional setup for inline
-adapters, with cleanup and authored feedback when that enhancement fails.
+themes. Inline adapters preload the required JavaScript grammar and supply
+their own optional registration and theme setup, with cleanup and authored
+feedback when that enhancement fails.
 
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in

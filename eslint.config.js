@@ -5,7 +5,7 @@ export default [
 	...eslintConfig,
 	eslintConfigPrettier,
 	{
-		files: ['scripts/create-demo-video.js'],
+		files: ['scripts/**/*.js'],
 		rules: {
 			'import-x/no-extraneous-dependencies': [
 				'error',
@@ -21,10 +21,11 @@ export default [
 			'playwright-report/**',
 			'test-results/**',
 			'test/**/*.ts',
+			'_site/**',
 		],
 	},
 	{
-		files: ['demo/**/*.html'],
+		files: ['demo/**/*.html', 'examples/**/*.js'],
 		rules: {
 			// Allow CDN imports in demo files
 			'import-x/no-unresolved': [

@@ -1,0 +1,16 @@
+{
+	"id": "embedded-presentation",
+	"title": "Embedded presentation",
+	"description": "embedded-presentation/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Iframe example code", "live": "Live example" },
+	"live": { "html": "embedded-presentation/live.html" },
+	"sources": [
+		{
+			"file": "embedded-presentation/live.html",
+			"language": "html",
+			"include": ["L1-L10"]
+		}
+	]
+}

@@ -1,0 +1,75 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/fullscreen-control",
+	"component": {
+		"package": "@aarongustafson/fullscreen-control",
+		"tagName": "fullscreen-control",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"fullscreen-control.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"assets": [
+		{ "file": "media/sample.mp4", "output": "examples/assets/sample.mp4" },
+		{ "file": "media/frame.html", "output": "examples/assets/frame.html" }
+	],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "Fullscreen Control Web Component Demo",
+			"eyebrow": "Video, frames, and wrapper content",
+			"introduction": "index-introduction.html",
+			"notice": "index-notice.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{ "example": "native-video.json" },
+				{ "example": "embedded-presentation.json" },
+				{ "example": "wrapper-content.json" },
+				{ "example": "button-vocabulary.json" },
+				{
+					"id": "japanese-labels",
+					"title": "Translate the controls and content",
+					"description": "japanese-labels.html",
+					"examples": ["japanese-video.json", "japanese-wrapper.json"]
+				},
+				{ "example": "media-name-labels.json" },
+				{ "example": "microlighter-example.json" },
+				{ "example": "fullscreen-events.json" },
+				{
+					"id": "button-styling",
+					"title": "Style the fullscreen button",
+					"description": "button-styling.html",
+					"examples": ["icon-button.json", "custom-colors.json"]
+				},
+				{
+					"id": "api-and-browser-limits",
+					"title": "API and browser limits",
+					"description": "browser-limits.html",
+					"examples": []
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "Fullscreen Control via esm.sh",
+			"eyebrow": "Fullscreen control / esm.sh",
+			"introduction": "esm-introduction.html",
+			"notice": "esm-notice.html",
+			"registration": "esm/registration.html",
+			"sections": [{ "example": "class-import.json" }]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "Fullscreen Control via unpkg",
+			"eyebrow": "Fullscreen control / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"notice": "unpkg-notice.html",
+			"registration": "unpkg/registration.html",
+			"sections": [{ "example": "automatic-registration.json" }]
+		}
+	]
+}

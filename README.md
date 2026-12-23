@@ -331,6 +331,18 @@ behavior still need acceptance testing.
 
 ## Development
 
+Edit the walkthrough in [examples/](./examples/) and run
+`npm run examples:build`. The compiler generates the demos and the published
+[example catalog](./examples/catalog.json) from those inputs. Don’t edit
+generated demo HTML or styles directly; see the [authoring guide](./examples/README.md).
+`npm run examples:check` checks for stale output, and `npm run pages:build`
+stages the public site under `_site/` without deploying it.
+
+On full demo pages, the shared loader owns MicroLighter’s registration and
+themes. Inline adapters preload the required JavaScript grammar and supply
+their own optional registration and theme setup, with cleanup and authored
+feedback when that enhancement fails.
+
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;
@@ -356,8 +368,9 @@ the browser runner reports them missing. The demos use a small, locally
 generated silent clip, with a visible description of its complete content.
 Playback needs H.264/MP4 support; use the local text presentation if the clip cannot
 play in your browser.
-To regenerate it with the installed Chromium engine, run
-`node scripts/create-demo-video.js`. The script aligns the recorded MP4’s
+To regenerate its [authored source](./examples/media/sample.mp4) with the
+installed Chromium engine, run `node scripts/create-demo-video.js`, then
+`npm run examples:build`. The script aligns the recorded MP4’s
 media duration with its encoded frames so native players can reach the end.
 It contains no third-party footage.
 The text presentation is also local. CDN examples still require their named

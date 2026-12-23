@@ -1,26 +1,28 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Fullscreen Control via esm.sh</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
 	<body data-demo-page="full" data-syntax-theme="github">
-		<a class="skip-link" href="#main">Skip to example</a>
+		<a class="skip-link" href="#main">Skip to examples</a>
 		<header>
 			<p class="eyebrow">Fullscreen control / esm.sh</p>
-			<h1>&lt;fullscreen-control&gt; via esm.sh</h1>
-			<p>
-				Import the class and register it once. See the
+			<h1>&lt;fullscreen-control&gt;</h1>
+			<div class="lede">
+				<p>Import the class and register it once.</p>
+			</div>
+			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/fullscreen-control/blob/main/README.md"
-					>README</a
+					>Read the README</a
 				>
-				for the full API.
-			</p>
-			<nav aria-label="Demo pages">
+				<a href="https://github.com/aarongustafson/fullscreen-control"
+					>View on GitHub</a
+				>
 				<a href="./index.html">All examples</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
@@ -56,33 +58,38 @@
 			></p>
 		</header>
 		<main id="main" tabindex="-1">
-			<p>
-				This page pins the class module’s version. CDN failure or
-				disabled JavaScript leaves the native video controls available.
-				Use Escape or browser controls to exit fullscreen.
-			</p>
-			<p class="code-help">
-				Copy includes the complete snippet. Syntax colors distinguish
-				tags, attributes, and values. If copying is blocked, select and
-				copy the code manually.
-			</p>
 			<p
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
 			></p>
-			<noscript
-				><p>
-					JavaScript is off. Use the native video controls or open the
-					clip directly.
-				</p></noscript
-			>
+			<div class="note">
+				<p>
+					This page pins the class module’s version. CDN failure or
+					disabled JavaScript leaves the native video controls
+					available. Use Escape or browser controls to exit
+					fullscreen.
+				</p>
+				<p class="code-help">
+					Copy includes the complete snippet. Syntax colors
+					distinguish tags, attributes, and values. If copying is
+					blocked, select and copy the code manually.
+				</p>
+				<noscript
+					><p>
+						JavaScript is off. Use the native video controls or open
+						the clip directly.
+					</p></noscript
+				>
+			</div>
+
 			<section class="demo-section" id="class-import">
 				<h2>Class-only import</h2>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -90,35 +97,40 @@
 							class="code-panel"
 							language="html"
 							controls="copy"
-							data-label="HTML + JavaScript"
-							line-numbers
+							data-label="HTML"
 						>
 							<pre
 								tabindex="0"
 								aria-label="ESM import example code"
-							><code><mark>&lt;script type="module"&gt;
-  import { FullscreenControlElement } from
-    'https://esm.sh/@aarongustafson/fullscreen-control@2.2.1/fullscreen-control.js?bundle&amp;target=es2022';
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { FullscreenControlElement } from 'https://esm.sh/@aarongustafson/fullscreen-control@2.2.1/fullscreen-control.js?bundle&amp;target=es2022';
   if (!customElements.get('fullscreen-control')) {
-    customElements.define('fullscreen-control',
-      FullscreenControlElement);
+    customElements.define('fullscreen-control', FullscreenControlElement);
   }
 &lt;/script&gt;</mark>
-<mark>&lt;fullscreen-control&gt;</mark>
-  &lt;video src="./sample.mp4" controls
-    preload="metadata" width="320" height="180"
-    aria-label="Moving circle"&gt;&lt;/video&gt;
-<mark>&lt;/fullscreen-control&gt;</mark>
-&lt;p&gt;Silent clip: a circle moves left to right
-  across a rectangle; no audio.
-  &lt;a href="./sample.mp4"&gt;Open the sample clip&lt;/a&gt;.&lt;/p&gt;</code></pre>
+
+<mark>&lt;fullscreen-control
+  &gt;</mark>&lt;video
+    src=&quot;../examples/assets/sample.mp4&quot;
+    controls=&quot;&quot;
+    preload=&quot;metadata&quot;
+    width=&quot;320&quot;
+    height=&quot;180&quot;
+    aria-label=&quot;Moving circle&quot;
+  &gt;&lt;/video
+&gt;<mark>&lt;/fullscreen-control&gt;</mark>
+&lt;p&gt;
+  Silent clip: a circle moves left to right across a rectangle; no audio.
+  &lt;a href=&quot;../examples/assets/sample.mp4&quot;&gt;Open the sample clip&lt;/a&gt;.
+&lt;/p&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<fullscreen-control
 								><video
-									src="./sample.mp4"
-									controls
+									src="../examples/assets/sample.mp4"
+									controls=""
 									preload="metadata"
 									width="320"
 									height="180"
@@ -128,7 +140,9 @@
 							<p>
 								Silent clip: a circle moves left to right across
 								a rectangle; no audio.
-								<a href="./sample.mp4">Open the sample clip</a>.
+								<a href="../examples/assets/sample.mp4"
+									>Open the sample clip</a
+								>.
 							</p>
 						</div>
 					</tabbed-interface>
@@ -139,13 +153,8 @@
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a href="https://github.com/aarongustafson/fullscreen-control"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
-		<script type="module" src="./code-examples.js"></script>
 		<script type="module">
 			import { FullscreenControlElement } from 'https://esm.sh/@aarongustafson/fullscreen-control@2.2.1/fullscreen-control.js?bundle&target=es2022';
 			if (!customElements.get('fullscreen-control')) {
@@ -155,5 +164,7 @@
 				);
 			}
 		</script>
+
+		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

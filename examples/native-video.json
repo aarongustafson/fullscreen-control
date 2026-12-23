@@ -1,0 +1,10 @@
+{
+	"id": "native-video",
+	"title": "Video with native controls",
+	"description": "native-video/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Video example code", "live": "Live example" },
+	"live": { "html": "native-video/live.html" },
+	"sources": [{ "file": "native-video/live.html", "language": "html" }]
+}

@@ -1,0 +1,14 @@
+{
+	"id": "class-import",
+	"title": "Class-only import",
+	"description": "class-import/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "ESM import example code", "live": "Live example" },
+	"live": { "html": "class-import/live.html" },
+	"sources": [
+		{ "file": "esm/registration.html", "language": "html" },
+		{ "file": "class-import/live.html", "language": "html" }
+	],
+	"storybook": false
+}

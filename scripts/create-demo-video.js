@@ -63,7 +63,7 @@ try {
 	);
 	await context.close();
 	await writeFile(
-		fileURLToPath(new URL('../demo/sample.mp4', import.meta.url)),
+		fileURLToPath(new URL('../examples/media/sample.mp4', import.meta.url)),
 		normalizeDemoVideo(Buffer.from(bytes)),
 	);
 } finally {

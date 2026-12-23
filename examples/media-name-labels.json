@@ -1,0 +1,16 @@
+{
+	"id": "media-name-labels",
+	"title": "Media names in button labels",
+	"description": "media-name-labels/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Named media example code", "live": "Live example" },
+	"live": { "html": "media-name-labels/live.html" },
+	"sources": [
+		{
+			"file": "media-name-labels/live.html",
+			"language": "html",
+			"include": ["L1-L10"]
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"id": "wrapper-content",
+	"title": "Keep content and links together",
+	"description": "wrapper-content/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Wrapper content example code",
+		"live": "Live example"
+	},
+	"live": { "html": "wrapper-content/live.html" },
+	"sources": [
+		{
+			"file": "wrapper-content/live.html",
+			"language": "html",
+			"include": ["L1-L10"]
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"id": "custom-colors",
+	"title": "Choose a foreground and background pair",
+	"description": "custom-colors/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Custom styling example code", "live": "Live example" },
+	"live": {
+		"html": "custom-colors/live.html",
+		"styles": ["custom-colors/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "custom-colors/live.html",
+			"language": "html",
+			"include": ["L1-L10"]
+		},
+		{ "file": "custom-colors/styles.css", "language": "css" }
+	]
+}

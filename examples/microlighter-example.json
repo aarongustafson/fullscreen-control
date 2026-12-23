@@ -1,0 +1,26 @@
+{
+	"id": "microlighter-example",
+	"title": "Code and controls together with MicroLighter",
+	"description": "microlighter-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "MicroLighter composition example code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "microlighter-example/live.html",
+		"behavior": { "file": "behaviors/microlighter.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "microlighter-example/registration.html",
+			"language": "html"
+		},
+		{
+			"file": "microlighter-example/live.html",
+			"language": "html",
+			"include": ["L1-L18"]
+		}
+	]
+}

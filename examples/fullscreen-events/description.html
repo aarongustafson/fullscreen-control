@@ -1,0 +1,11 @@
+<p>
+	<code>fullscreen-control:enter</code> and
+	<code>fullscreen-control:exit</code> report observed fullscreen changes. The
+	log keeps the last five entries. It is not a live region; native fullscreen
+	changes already affect browser feedback.
+</p>
+<p>
+	<code>fullscreen-control:error</code> reports a failed request. Use its
+	action, caught error, and target to offer your own localized recovery UI. A
+	fulfilled method promise is not proof that fullscreen changed.
+</p>

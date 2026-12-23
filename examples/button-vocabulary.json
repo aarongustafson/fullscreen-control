@@ -1,0 +1,19 @@
+{
+	"id": "button-vocabulary",
+	"title": "Use your application’s wording",
+	"description": "button-vocabulary/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Button vocabulary example code",
+		"live": "Live example"
+	},
+	"live": { "html": "button-vocabulary/live.html" },
+	"sources": [
+		{
+			"file": "button-vocabulary/live.html",
+			"language": "html",
+			"include": ["L1-L10"]
+		}
+	]
+}

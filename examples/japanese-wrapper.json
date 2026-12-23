@@ -1,0 +1,16 @@
+{
+	"id": "japanese-wrapper",
+	"title": "Japanese entry, exit, and recovery text",
+	"description": "japanese-wrapper/description.html",
+	"lang": "ja",
+	"dir": "ltr",
+	"labels": { "code": "紹介のコード", "live": "実例" },
+	"live": { "html": "japanese-wrapper/live.html" },
+	"sources": [
+		{
+			"file": "japanese-wrapper/live.html",
+			"language": "html",
+			"include": ["L1-L14"]
+		}
+	]
+}

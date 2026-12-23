@@ -496,7 +496,7 @@ for (const colorScheme of ['light', 'dark']) {
 			'.demo-section',
 			'.demo',
 			'pre',
-			'.api-reference',
+			'#api-and-browser-limits',
 			'.event-log',
 			'.event-log .event',
 			'footer',
@@ -575,7 +575,7 @@ test('all study palettes retain text and necessary button-boundary contrast', as
 			'.demo-section',
 			'.demo',
 			'pre',
-			'.api-reference',
+			'#api-and-browser-limits',
 			'.event-log',
 			'.event-log .event',
 			'footer',
@@ -604,14 +604,14 @@ test('all study palettes retain text and necessary button-boundary contrast', as
 test('fixture server supports native media byte-range requests', async ({
 	request,
 }) => {
-	const response = await request.get('/demo/sample.mp4', {
+	const response = await request.get('/examples/assets/sample.mp4', {
 		headers: { Range: 'bytes=0-1' },
 	});
 	expect(response.status()).toBe(206);
 	expect(response.headers()['content-range']).toMatch(/^bytes 0-1\/\d+$/);
 	expect(response.headers()['content-type']).toBe('video/mp4');
 	expect([...(await response.body())]).toEqual([0x00, 0x00]);
-	const invalid = await request.get('/demo/sample.mp4', {
+	const invalid = await request.get('/examples/assets/sample.mp4', {
 		headers: { Range: 'bytes=999999999-' },
 	});
 	expect(invalid.status()).toBe(416);

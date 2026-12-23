@@ -1,0 +1,373 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/fullscreen-control",
+	"component": {
+		"package": "@aarongustafson/fullscreen-control",
+		"tagName": "fullscreen-control",
+		"registrationExport": "./define.js",
+		"version": "2.2.1"
+	},
+	"styles": "/* Component-specific examples only. See README.md before adding styles. */\n:is(.demo, .component-story) fullscreen-control {\n\tdisplay: grid;\n\tgrid-template-columns: minmax(0, 1fr);\n\tmax-inline-size: 100%;\n}\n:is(.demo, .component-story) video,\n:is(.demo, .component-story) iframe {\n\tgrid-area: 1 / 1;\n\tdisplay: block;\n\tinline-size: 100%;\n\tblock-size: 100%;\n\taspect-ratio: 16 / 9;\n\tborder: 1px solid CanvasText;\n}\n:is(.demo, .component-story) fullscreen-control > button {\n\tposition: static;\n\tgrid-area: 1 / 1;\n\tplace-self: start end;\n\tdisplay: block;\n\tmax-inline-size: calc(\n\t\t100% - var(--fullscreen-control-button-inset-inline-end, 0.5rem) -\n\t\t\t0.5rem\n\t);\n\tmin-block-size: 2.75rem;\n\tmargin-block-start: var(\n\t\t--fullscreen-control-button-inset-block-start,\n\t\t0.5rem\n\t);\n\tmargin-inline-end: var(\n\t\t--fullscreen-control-button-inset-inline-end,\n\t\t0.5rem\n\t);\n\t/* Keep native playback controls clear when enlarged labels grow the row. */\n\tmargin-block-end: 3rem;\n\tborder: 1px solid currentColor;\n\tborder-radius: 0.25rem;\n\tpadding: 0.5rem 1rem;\n\tfont: inherit;\n\toverflow-wrap: anywhere;\n\tbackground-color: Canvas;\n\tbackground-image: linear-gradient(ButtonFace, ButtonFace);\n\tcolor: ButtonText;\n}\n:is(.demo, .component-story) fullscreen-control > button:hover {\n\tbackground-image: linear-gradient(\n\t\tcolor-mix(in srgb, ButtonText 5%, ButtonFace),\n\t\tcolor-mix(in srgb, ButtonText 5%, ButtonFace)\n\t);\n}\n\n:is(.demo, .component-story) fullscreen-control[target='self'] {\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 0.5rem;\n}\n:is(.demo, .component-story) fullscreen-control[target='self'] > button {\n\talign-self: end;\n\tmargin: 0.5rem;\n\tmax-inline-size: calc(100% - 1rem);\n}\n:is(.demo, .component-story) .event-log {\n\tmargin-block-start: 1rem;\n\tfont-family: system-monospace, monospace;\n\tfont-size: 0.875rem;\n}\n:is(.demo, .component-story) .event-log p {\n\tmargin-block: 0.25rem;\n}\n\n@media (max-width: 600px) {\n\t:is(.demo, .component-story) fullscreen-control > button {\n\t\tpadding-inline: 0.25rem;\n\t}\n}\n\n@media (forced-colors: active), (prefers-contrast: more) {\n\t:is(.demo, .component-story) fullscreen-control > button:hover {\n\t\tbackground-image: linear-gradient(ButtonFace, ButtonFace);\n\t}\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"fullscreen-control.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "native-video",
+			"title": "Video with native controls",
+			"description": "<p>\n\tAuthor <code>controls</code> in HTML for the no-JavaScript fallback. The\n\tcomponent adds a button that puts the video itself in fullscreen. This\n\tlocal, silent clip has no speech or audio.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Video example code", "live": "Live example" },
+			"live": { "html": "native-video/live.html" },
+			"sources": [
+				{
+					"file": "native-video/live.html",
+					"language": "html",
+					"code": "<fullscreen-control>\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  >\n    <a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>\n  </video>\n</fullscreen-control>\n<p>\n  Silent clip: a circle moves left to right across a rectangle; no audio.\n  <a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>.\n</p>",
+					"marked": "<mark>&lt;fullscreen-control&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;\n    &lt;a href=&quot;../examples/assets/sample.mp4&quot;&gt;Open the sample clip&lt;/a&gt;\n  &lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>\n&lt;p&gt;\n  Silent clip: a circle moves left to right across a rectangle; no audio.\n  &lt;a href=&quot;../examples/assets/sample.mp4&quot;&gt;Open the sample clip&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"html": "<fullscreen-control>\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t>\n\t\t<a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>\n\t</video>\n</fullscreen-control>\n<p>\n\tSilent clip: a circle moves left to right across a rectangle; no audio.\n\t<a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "embedded-presentation",
+			"title": "Embedded presentation",
+			"description": "<p>\n\tA local text presentation avoids third-party loading and tracking. Give\n\tevery iframe a title. For a remote embed, check the provider’s fullscreen\n\tpermissions and retain a direct link. Enhancement replaces the iframe’s\n\t<code>allow</code> value with <code>fullscreen</code>; check any other\n\tpermissions your embed needs.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Iframe example code", "live": "Live example" },
+			"live": { "html": "embedded-presentation/live.html" },
+			"sources": [
+				{
+					"file": "embedded-presentation/live.html",
+					"language": "html",
+					"code": "<fullscreen-control id=\"iframe-demo\">\n  <iframe\n    src=\"../examples/assets/frame.html\"\n    title=\"Product presentation\"\n    width=\"320\"\n    height=\"180\"\n    allow=\"fullscreen\"\n    allowfullscreen=\"\"\n  ></iframe>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control id=&quot;iframe-demo&quot;&gt;</mark>\n  &lt;iframe\n    src=&quot;../examples/assets/frame.html&quot;\n    title=&quot;Product presentation&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    allow=&quot;fullscreen&quot;\n    allowfullscreen=&quot;&quot;\n  &gt;&lt;/iframe&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				}
+			],
+			"html": "<fullscreen-control id=\"iframe-demo\">\n\t<iframe\n\t\tsrc=\"../examples/assets/frame.html\"\n\t\ttitle=\"Product presentation\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\tallow=\"fullscreen\"\n\t\tallowfullscreen=\"\"\n\t></iframe>\n</fullscreen-control>\n<p>\n\t<a href=\"../examples/assets/frame.html\">Read the presentation</a>\n\toutside the frame.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "wrapper-content",
+			"title": "Keep content and links together",
+			"description": "<p>\n\tSet <code>target=\"self\"</code> to fullscreen the wrapper instead of a video\n\tor iframe. No media element is required. The button stays inside the wrapper\n\tand changes to the exit wording. Without JavaScript, the text and link\n\tremain usable.\n</p>\n<p>\n\tName the wrapper with <code>aria-label</code> or <code>title</code>. Set\n\t<code>error-message</code> to explain what someone can do if fullscreen\n\tfails. Entry from the button focuses it inside fullscreen; exit returns\n\tfocus to it. Programmatic entry doesn’t move focus.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Wrapper content example code",
+				"live": "Live example"
+			},
+			"live": { "html": "wrapper-content/live.html" },
+			"sources": [
+				{
+					"file": "wrapper-content/live.html",
+					"language": "html",
+					"code": "<fullscreen-control\n  id=\"content-demo\"\n  target=\"self\"\n  aria-label=\"Product presentation\"\n  error-message=\"Fullscreen is unavailable. Read the presentation here or follow the link.\"\n>\n  <h3>Product presentation</h3>\n  <p>Keep the presentation and its links together.</p>\n  <a href=\"../examples/assets/frame.html\">Read the full presentation</a>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control\n  id=&quot;content-demo&quot;\n  target=&quot;self&quot;\n  aria-label=&quot;Product presentation&quot;\n  error-message=&quot;Fullscreen is unavailable. Read the presentation here or follow the link.&quot;\n&gt;</mark>\n  &lt;h3&gt;Product presentation&lt;/h3&gt;\n  &lt;p&gt;Keep the presentation and its links together.&lt;/p&gt;\n  &lt;a href=&quot;../examples/assets/frame.html&quot;&gt;Read the full presentation&lt;/a&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				}
+			],
+			"html": "<fullscreen-control\n\tid=\"content-demo\"\n\ttarget=\"self\"\n\taria-label=\"Product presentation\"\n\terror-message=\"Fullscreen is unavailable. Read the presentation here or follow the link.\"\n>\n\t<h3>Product presentation</h3>\n\t<p>Keep the presentation and its links together.</p>\n\t<a href=\"../examples/assets/frame.html\">Read the full presentation</a>\n</fullscreen-control>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "button-vocabulary",
+			"title": "Use your application’s wording",
+			"description": "<p>\n\tSet <code>button-text</code> to match the action in your application. Here,\n\t“Watch fullscreen” replaces “View fullscreen.” With no\n\t<code>button-label</code>, visible text is also the accessible name.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Button vocabulary example code",
+				"live": "Live example"
+			},
+			"live": { "html": "button-vocabulary/live.html" },
+			"sources": [
+				{
+					"file": "button-vocabulary/live.html",
+					"language": "html",
+					"code": "<fullscreen-control button-text=\"Watch fullscreen\">\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"none\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control button-text=&quot;Watch fullscreen&quot;&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;none&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				}
+			],
+			"html": "<fullscreen-control button-text=\"Watch fullscreen\">\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"none\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video>\n</fullscreen-control>\n<p>Silent clip: a circle moves left to right across a rectangle; no audio.</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "japanese-video",
+			"title": "Japanese video button",
+			"description": "<p>\n\tAuthor <code>button-text</code> in the content language. With no\n\t<code>button-label</code>, visible text is also the accessible name.\n</p>\n",
+			"lang": "ja",
+			"dir": "ltr",
+			"labels": { "code": "動画のコード", "live": "実例" },
+			"live": { "html": "japanese-video/live.html" },
+			"sources": [
+				{
+					"file": "japanese-video/live.html",
+					"language": "html",
+					"code": "<fullscreen-control button-text=\"全画面表示\">\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"none\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"円の動き\"\n  ></video>\n</fullscreen-control>\n<p>音声のない動画：四角形の中を円が左から右へ移動します。</p>",
+					"marked": "<mark>&lt;fullscreen-control button-text=&quot;全画面表示&quot;&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;none&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;円の動き&quot;\n  &gt;&lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>\n&lt;p&gt;音声のない動画：四角形の中を円が左から右へ移動します。&lt;/p&gt;"
+				}
+			],
+			"html": "<fullscreen-control button-text=\"全画面表示\">\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"none\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"円の動き\"\n\t></video>\n</fullscreen-control>\n<p>音声のない動画：四角形の中を円が左から右へ移動します。</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "japanese-wrapper",
+			"title": "Japanese entry, exit, and recovery text",
+			"description": "<p>\n\tIn self mode, translate <code>exit-text</code> and\n\t<code>error-message</code> as well as the entry button and wrapper name.\n\t<code>{name}</code> uses the wrapper’s name here. The content language is\n\tJapanese.\n</p>\n",
+			"lang": "ja",
+			"dir": "ltr",
+			"labels": { "code": "紹介のコード", "live": "実例" },
+			"live": { "html": "japanese-wrapper/live.html" },
+			"sources": [
+				{
+					"file": "japanese-wrapper/live.html",
+					"language": "html",
+					"code": "<fullscreen-control\n  id=\"japanese-content-demo\"\n  target=\"self\"\n  aria-label=\"製品の紹介\"\n  button-text=\"{name}を全画面表示\"\n  exit-text=\"全画面表示を終了\"\n  error-message=\"全画面表示を変更できません。ここで紹介を読めます。\"\n>\n  <h4>製品の紹介</h4>\n  <p>紹介とリンクを一緒に表示します。</p>\n  <a href=\"../examples/assets/frame.html\" lang=\"en\"\n    >Read the full presentation (English)</a\n  >\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control\n  id=&quot;japanese-content-demo&quot;\n  target=&quot;self&quot;\n  aria-label=&quot;製品の紹介&quot;\n  button-text=&quot;{name}を全画面表示&quot;\n  exit-text=&quot;全画面表示を終了&quot;\n  error-message=&quot;全画面表示を変更できません。ここで紹介を読めます。&quot;\n&gt;</mark>\n  &lt;h4&gt;製品の紹介&lt;/h4&gt;\n  &lt;p&gt;紹介とリンクを一緒に表示します。&lt;/p&gt;\n  &lt;a href=&quot;../examples/assets/frame.html&quot; lang=&quot;en&quot;\n    &gt;Read the full presentation (English)&lt;/a\n  &gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				}
+			],
+			"html": "<fullscreen-control\n\tid=\"japanese-content-demo\"\n\ttarget=\"self\"\n\taria-label=\"製品の紹介\"\n\tbutton-text=\"{name}を全画面表示\"\n\texit-text=\"全画面表示を終了\"\n\terror-message=\"全画面表示を変更できません。ここで紹介を読めます。\"\n>\n\t<h4>製品の紹介</h4>\n\t<p>紹介とリンクを一緒に表示します。</p>\n\t<a href=\"../examples/assets/frame.html\" lang=\"en\"\n\t\t>Read the full presentation (English)</a\n\t>\n</fullscreen-control>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "media-name-labels",
+			"title": "Media names in button labels",
+			"description": "<p>\n\t<code>{name}</code> uses the first nonempty <code>aria-label</code> or\n\t<code>title</code> on the media, not its full computed accessible name. Name\n\tand ID changes update the button automatically.\n</p>\n<p>\n\tIf you add <code>button-label</code>, include the visible wording in the\n\taccessible name to support speech input. See the\n\t<a\n\t\thref=\"https://github.com/aarongustafson/fullscreen-control/blob/main/README.md#labels-and-localization\"\n\t\t>label reference</a\n\t>\n\tfor defaults and localization details. Names containing\n\t<code>$</code> sequences are inserted literally.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Named media example code",
+				"live": "Live example"
+			},
+			"live": { "html": "media-name-labels/live.html" },
+			"sources": [
+				{
+					"file": "media-name-labels/live.html",
+					"language": "html",
+					"code": "<fullscreen-control id=\"named-demo\" button-text=\"View {name} fullscreen\">\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"none\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control id=&quot;named-demo&quot; button-text=&quot;View {name} fullscreen&quot;&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;none&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				}
+			],
+			"html": "<fullscreen-control id=\"named-demo\" button-text=\"View {name} fullscreen\">\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"none\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video>\n</fullscreen-control>\n<p>Silent clip: a circle moves left to right across a rectangle; no audio.</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "microlighter-example",
+			"title": "Code and controls together with MicroLighter",
+			"description": "<p>\n\tWrap a code example in <code>target=\"self\"</code> to keep its Copy and\n\tfullscreen buttons together.\n</p>\n<p>\n\t<a href=\"https://github.com/davatron5000/microlighter\">MicroLighter</a>\n\tprovides the syntax highlighting, Copy button, and line numbers. The example\n\tpins MicroLighter 2.2.0 from jsDelivr; it isn’t a runtime dependency of\n\tfullscreen-control.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "MicroLighter composition example code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "microlighter-example/live.html",
+				"behavior": {
+					"file": "behaviors/microlighter.js",
+					"export": "mount"
+				}
+			},
+			"sources": [
+				{
+					"file": "microlighter-example/registration.html",
+					"language": "html",
+					"code": "<link\n  rel=\"stylesheet\"\n  href=\"https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/github.css\"\n/>\n<script\n  type=\"module\"\n  src=\"https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/micro-lighter-element.min.js\"\n></script>\n<script type=\"module\" src=\"../define.js\"></script>",
+					"marked": "<mark>&lt;link\n  rel=&quot;stylesheet&quot;\n  href=&quot;https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/github.css&quot;\n/&gt;\n&lt;script\n  type=&quot;module&quot;\n  src=&quot;https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/micro-lighter-element.min.js&quot;\n&gt;&lt;/script&gt;\n&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "microlighter-example/live.html",
+					"language": "html",
+					"code": "<fullscreen-control id=\"code-demo\" target=\"self\" aria-label=\"Greeting example\">\n  <micro-lighter\n    language=\"javascript\"\n    controls=\"copy\"\n    line-numbers=\"\"\n    data-syntax-theme=\"github\"\n    data-label=\"JavaScript\"\n  >\n    <pre\n      tabindex=\"0\"\n      aria-label=\"Greeting code\"\n    ><code>function greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet(\"world\"));</code></pre>\n  </micro-lighter>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control id=&quot;code-demo&quot; target=&quot;self&quot; aria-label=&quot;Greeting example&quot;&gt;</mark>\n  &lt;micro-lighter\n    language=&quot;javascript&quot;\n    controls=&quot;copy&quot;\n    line-numbers=&quot;&quot;\n    data-syntax-theme=&quot;github&quot;\n    data-label=&quot;JavaScript&quot;\n  &gt;\n    &lt;pre\n      tabindex=&quot;0&quot;\n      aria-label=&quot;Greeting code&quot;\n    &gt;&lt;code&gt;function greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet(&quot;world&quot;));&lt;/code&gt;&lt;/pre&gt;\n  &lt;/micro-lighter&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				}
+			],
+			"html": "<fullscreen-control id=\"code-demo\" target=\"self\" aria-label=\"Greeting example\">\n\t<micro-lighter\n\t\tlanguage=\"javascript\"\n\t\tcontrols=\"copy\"\n\t\tline-numbers=\"\"\n\t\tdata-syntax-theme=\"github\"\n\t\tdata-label=\"JavaScript\"\n\t>\n\t\t<pre\n\t\t\ttabindex=\"0\"\n\t\t\taria-label=\"Greeting code\"\n\t\t><code>function greet(name) {\n  return `Hello, ${name}!`;\n}\n\nconsole.log(greet(\"world\"));</code></pre>\n\t</micro-lighter>\n</fullscreen-control>\n<p data-composition-status role=\"status\" hidden>\n\tMicroLighter could not fully load. Code remains readable and selectable; use\n\tthe fullscreen button independently.\n</p>\n<p>\n\tCopy uses MicroLighter’s clipboard behavior and English labels. If clipboard\n\taccess is blocked, select the code and copy it manually. Use Tab to reach\n\tCopy and the fullscreen button; Escape or Exit fullscreen returns to this\n\tpage.\n</p>\n<noscript\n\t><p>\n\t\tJavaScript is off. The code remains readable and selectable without\n\t\thighlighting, line numbers, or added controls.\n\t</p></noscript\n>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst status = root.querySelector('[data-composition-status]');\n\tif (!root.querySelector('micro-lighter') || !status?.textContent.trim())\n\t\tthrow new TypeError(\n\t\t\t'The MicroLighter example requires its code and authored failure message.',\n\t\t);\n\n\tstatus.hidden = true;\n\t// The full demo shell owns registration, grammar loading, and themes.\n\tif (root.ownerDocument.body.dataset.demoPage === 'full') return () => {};\n\tlet active = true;\n\tconst failed = (error) => {\n\t\tif (!active) return;\n\t\tstatus.hidden = false;\n\t\tconsole.error(\n\t\t\t'Optional MicroLighter example enhancement could not load:',\n\t\t\terror,\n\t\t);\n\t};\n\tconst theme = root.ownerDocument.createElement('link');\n\ttheme.rel = 'stylesheet';\n\ttheme.href =\n\t\t'https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/github.css';\n\tconst themeFailed = () =>\n\t\tfailed(new Error('The MicroLighter example theme could not load.'));\n\ttheme.addEventListener('error', themeFailed);\n\troot.ownerDocument.head.appendChild(theme);\n\tif (!customElements.get('micro-lighter'))\n\t\timport('https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/micro-lighter-element.min.js').catch(\n\t\t\tfailed,\n\t\t);\n\treturn () => {\n\t\tactive = false;\n\t\ttheme.removeEventListener('error', themeFailed);\n\t\ttheme.remove();\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/microlighter.js"
+		},
+		{
+			"id": "fullscreen-events",
+			"title": "Fullscreen events",
+			"description": "<p>\n\t<code>fullscreen-control:enter</code> and\n\t<code>fullscreen-control:exit</code> report observed fullscreen changes. The\n\tlog keeps the last five entries. It is not a live region; native fullscreen\n\tchanges already affect browser feedback.\n</p>\n<p>\n\t<code>fullscreen-control:error</code> reports a failed request. Use its\n\taction, caught error, and target to offer your own localized recovery UI. A\n\tfulfilled method promise is not proof that fullscreen changed.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Event example code", "live": "Live example" },
+			"live": {
+				"html": "fullscreen-events/live.html",
+				"behavior": { "file": "behaviors/events.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "fullscreen-events/live.html",
+					"language": "html",
+					"code": "<fullscreen-control id=\"event-demo\">\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"none\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video>\n</fullscreen-control>\n<div class=\"event-log\">\n  <p>Latest fullscreen events:</p>\n  <div id=\"event-log-content\"></div>\n</div>",
+					"marked": "<mark>&lt;fullscreen-control id=&quot;event-demo&quot;&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;none&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>\n&lt;div class=&quot;event-log&quot;&gt;\n  &lt;p&gt;Latest fullscreen events:&lt;/p&gt;\n  &lt;div id=&quot;event-log-content&quot;&gt;&lt;/div&gt;\n&lt;/div&gt;"
+				},
+				{
+					"file": "behaviors/events.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const host = root.querySelector('#event-demo');\n  const log = root.querySelector('#event-log-content');\n  if (!host || !log)\n    throw new TypeError(\n      'The fullscreen events example requires its control and log.',\n    );\n\n  const listeners = ['enter', 'exit', 'error'].map((type) => {\n    const listener = () => {\n      const entry = log.ownerDocument.createElement('p');\n      entry.className = 'event';\n      entry.textContent = `[${new Date().toLocaleTimeString()}] fullscreen-control:${type}`;\n      log.appendChild(entry);\n      while (log.children.length > 5) log.firstElementChild.remove();\n    };\n    host.addEventListener(`fullscreen-control:${type}`, listener);\n    return [type, listener];\n  });\n  return () => {\n    for (const [type, listener] of listeners)\n      host.removeEventListener(`fullscreen-control:${type}`, listener);\n  };\n}",
+					"marked": "<mark>export function mount(root) {\n  const host = root.querySelector('#event-demo');\n  const log = root.querySelector('#event-log-content');\n  if (!host || !log)\n    throw new TypeError(\n      'The fullscreen events example requires its control and log.',\n    );\n\n  const listeners = ['enter', 'exit', 'error'].map((type) =&gt; {\n    const listener = () =&gt; {\n      const entry = log.ownerDocument.createElement('p');\n      entry.className = 'event';\n      entry.textContent = `[${new Date().toLocaleTimeString()}] fullscreen-control:${type}`;\n      log.appendChild(entry);\n      while (log.children.length &gt; 5) log.firstElementChild.remove();\n    };\n    host.addEventListener(`fullscreen-control:${type}`, listener);\n    return [type, listener];\n  });\n  return () =&gt; {\n    for (const [type, listener] of listeners)\n      host.removeEventListener(`fullscreen-control:${type}`, listener);\n  };\n}</mark>"
+				}
+			],
+			"html": "<fullscreen-control id=\"event-demo\">\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"none\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video>\n</fullscreen-control>\n<p>Silent clip: a circle moves left to right across a rectangle; no audio.</p>\n<div class=\"event-log\">\n\t<p>Latest fullscreen events:</p>\n\t<div id=\"event-log-content\"></div>\n</div>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst host = root.querySelector('#event-demo');\n\tconst log = root.querySelector('#event-log-content');\n\tif (!host || !log)\n\t\tthrow new TypeError(\n\t\t\t'The fullscreen events example requires its control and log.',\n\t\t);\n\n\tconst listeners = ['enter', 'exit', 'error'].map((type) => {\n\t\tconst listener = () => {\n\t\t\tconst entry = log.ownerDocument.createElement('p');\n\t\t\tentry.className = 'event';\n\t\t\tentry.textContent = `[${new Date().toLocaleTimeString()}] fullscreen-control:${type}`;\n\t\t\tlog.appendChild(entry);\n\t\t\twhile (log.children.length > 5) log.firstElementChild.remove();\n\t\t};\n\t\thost.addEventListener(`fullscreen-control:${type}`, listener);\n\t\treturn [type, listener];\n\t});\n\treturn () => {\n\t\tfor (const [type, listener] of listeners)\n\t\t\thost.removeEventListener(`fullscreen-control:${type}`, listener);\n\t};\n}\n",
+			"behaviorPath": "../examples/./behaviors/events.js"
+		},
+		{
+			"id": "icon-button",
+			"title": "Use an icon with an authored name",
+			"description": "<p>\n\tThe diagonal two-headed arrow opens the clip in fullscreen. Use\n\t<code>button-text</code> for the symbol and <code>button-label</code> for an\n\tauthored accessible name. The name describes the action rather than\n\tannouncing the arrow character. The native focus ring remains.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Icon-only button example code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "icon-button/live.html",
+				"styles": ["icon-button/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "icon-button/live.html",
+					"language": "html",
+					"code": "<fullscreen-control\n  class=\"icon-only\"\n  button-text=\"⤢\"\n  button-label=\"View {name} fullscreen\"\n>\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"none\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control\n  class=&quot;icon-only&quot;\n  button-text=&quot;⤢&quot;\n  button-label=&quot;View {name} fullscreen&quot;\n&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;none&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				},
+				{
+					"file": "icon-button/styles.css",
+					"language": "css",
+					"code": "fullscreen-control.icon-only > button {\n  inline-size: 2.75rem;\n  padding: 0.25rem;\n  font-size: 1.75rem;\n  line-height: 1;\n}",
+					"marked": "<mark>fullscreen-control.icon-only &gt; button {\n  inline-size: 2.75rem;\n  padding: 0.25rem;\n  font-size: 1.75rem;\n  line-height: 1;\n}</mark>"
+				}
+			],
+			"html": "<fullscreen-control\n\tclass=\"icon-only\"\n\tbutton-text=\"⤢\"\n\tbutton-label=\"View {name} fullscreen\"\n>\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"none\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video>\n</fullscreen-control>\n<p>The diagonal arrow opens the clip in fullscreen.</p>\n<p>Silent clip: a circle moves left to right across a rectangle; no audio.</p>\n",
+			"styles": "fullscreen-control.icon-only > button {\n\tinline-size: 2.75rem;\n\tpadding: 0.25rem;\n\tfont-size: 1.75rem;\n\tline-height: 1;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "custom-colors",
+			"title": "Choose a foreground and background pair",
+			"description": "<p>\n\tThis opt-in red theme keeps its white foreground through hover. It does not\n\treplace native focus or opt out of forced-color adjustment. Check both\n\tforeground and background when adapting it.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom styling example code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "custom-colors/live.html",
+				"styles": ["custom-colors/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "custom-colors/live.html",
+					"language": "html",
+					"code": "<fullscreen-control class=\"custom-style\">\n  <video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"none\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video>\n</fullscreen-control>",
+					"marked": "<mark>&lt;fullscreen-control class=&quot;custom-style&quot;&gt;</mark>\n  &lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;none&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video&gt;\n<mark>&lt;/fullscreen-control&gt;</mark>"
+				},
+				{
+					"file": "custom-colors/styles.css",
+					"language": "css",
+					"code": "fullscreen-control.custom-style > button {\n  background: #a63232;\n  color: #ffffff;\n  border-radius: 1.25rem;\n  font-weight: bold;\n}\nfullscreen-control.custom-style > button:hover {\n  background: #8d2828;\n}",
+					"marked": "<mark>fullscreen-control.custom-style &gt; button {\n  background: #a63232;\n  color: #ffffff;\n  border-radius: 1.25rem;\n  font-weight: bold;\n}\nfullscreen-control.custom-style &gt; button:hover {\n  background: #8d2828;\n}</mark>"
+				}
+			],
+			"html": "<fullscreen-control class=\"custom-style\">\n\t<video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"none\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video>\n</fullscreen-control>\n<p>Silent clip: a circle moves left to right across a rectangle; no audio.</p>\n",
+			"styles": "fullscreen-control.custom-style > button {\n\tbackground: #a63232;\n\tcolor: #ffffff;\n\tborder-radius: 1.25rem;\n\tfont-weight: bold;\n}\nfullscreen-control.custom-style > button:hover {\n\tbackground: #8d2828;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "class-import",
+			"title": "Class-only import",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "ESM import example code",
+				"live": "Live example"
+			},
+			"live": { "html": "class-import/live.html" },
+			"sources": [
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { FullscreenControlElement } from 'https://esm.sh/@aarongustafson/fullscreen-control@2.2.1/fullscreen-control.js?bundle&target=es2022';\n  if (!customElements.get('fullscreen-control')) {\n    customElements.define('fullscreen-control', FullscreenControlElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FullscreenControlElement } from 'https://esm.sh/@aarongustafson/fullscreen-control@2.2.1/fullscreen-control.js?bundle&amp;target=es2022';\n  if (!customElements.get('fullscreen-control')) {\n    customElements.define('fullscreen-control', FullscreenControlElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "class-import/live.html",
+					"language": "html",
+					"code": "<fullscreen-control\n  ><video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"metadata\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video\n></fullscreen-control>\n<p>\n  Silent clip: a circle moves left to right across a rectangle; no audio.\n  <a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>.\n</p>",
+					"marked": "<mark>&lt;fullscreen-control\n  &gt;</mark>&lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;metadata&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video\n&gt;<mark>&lt;/fullscreen-control&gt;</mark>\n&lt;p&gt;\n  Silent clip: a circle moves left to right across a rectangle; no audio.\n  &lt;a href=&quot;../examples/assets/sample.mp4&quot;&gt;Open the sample clip&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<fullscreen-control\n\t><video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"metadata\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video\n></fullscreen-control>\n<p>\n\tSilent clip: a circle moves left to right across a rectangle; no audio.\n\t<a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "automatic-registration",
+			"title": "Automatic registration",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "unpkg import example code",
+				"live": "Live example"
+			},
+			"live": { "html": "automatic-registration/live.html" },
+			"sources": [
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import 'https://unpkg.com/@aarongustafson/fullscreen-control@latest/define.js?module';\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import 'https://unpkg.com/@aarongustafson/fullscreen-control@latest/define.js?module';\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "automatic-registration/live.html",
+					"language": "html",
+					"code": "<fullscreen-control button-text=\"Watch fullscreen\"\n  ><video\n    src=\"../examples/assets/sample.mp4\"\n    controls=\"\"\n    preload=\"metadata\"\n    width=\"320\"\n    height=\"180\"\n    aria-label=\"Moving circle\"\n  ></video\n></fullscreen-control>\n<p>\n  Silent clip: a circle moves left to right across a rectangle; no audio.\n  <a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>.\n</p>",
+					"marked": "<mark>&lt;fullscreen-control button-text=&quot;Watch fullscreen&quot;\n  &gt;</mark>&lt;video\n    src=&quot;../examples/assets/sample.mp4&quot;\n    controls=&quot;&quot;\n    preload=&quot;metadata&quot;\n    width=&quot;320&quot;\n    height=&quot;180&quot;\n    aria-label=&quot;Moving circle&quot;\n  &gt;&lt;/video\n&gt;<mark>&lt;/fullscreen-control&gt;</mark>\n&lt;p&gt;\n  Silent clip: a circle moves left to right across a rectangle; no audio.\n  &lt;a href=&quot;../examples/assets/sample.mp4&quot;&gt;Open the sample clip&lt;/a&gt;.\n&lt;/p&gt;"
+				}
+			],
+			"storybook": false,
+			"html": "<fullscreen-control button-text=\"Watch fullscreen\"\n\t><video\n\t\tsrc=\"../examples/assets/sample.mp4\"\n\t\tcontrols=\"\"\n\t\tpreload=\"metadata\"\n\t\twidth=\"320\"\n\t\theight=\"180\"\n\t\taria-label=\"Moving circle\"\n\t></video\n></fullscreen-control>\n<p>\n\tSilent clip: a circle moves left to right across a rectangle; no audio.\n\t<a href=\"../examples/assets/sample.mp4\">Open the sample clip</a>.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	],
+	"assets": [
+		{ "file": "media/sample.mp4", "output": "examples/assets/sample.mp4" },
+		{ "file": "media/frame.html", "output": "examples/assets/frame.html" }
+	]
+}

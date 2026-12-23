@@ -1,0 +1,20 @@
+{
+	"id": "fullscreen-events",
+	"title": "Fullscreen events",
+	"description": "fullscreen-events/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Event example code", "live": "Live example" },
+	"live": {
+		"html": "fullscreen-events/live.html",
+		"behavior": { "file": "behaviors/events.js", "export": "mount" }
+	},
+	"sources": [
+		{
+			"file": "fullscreen-events/live.html",
+			"language": "html",
+			"include": ["L1-L10", "L12-L15"]
+		},
+		{ "file": "behaviors/events.js", "language": "javascript" }
+	]
+}

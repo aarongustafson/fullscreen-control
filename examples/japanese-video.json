@@ -1,0 +1,10 @@
+{
+	"id": "japanese-video",
+	"title": "Japanese video button",
+	"description": "japanese-video/description.html",
+	"lang": "ja",
+	"dir": "ltr",
+	"labels": { "code": "動画のコード", "live": "実例" },
+	"live": { "html": "japanese-video/live.html" },
+	"sources": [{ "file": "japanese-video/live.html", "language": "html" }]
+}

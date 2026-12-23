@@ -1,0 +1,23 @@
+{
+	"id": "icon-button",
+	"title": "Use an icon with an authored name",
+	"description": "icon-button/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Icon-only button example code",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "icon-button/live.html",
+		"styles": ["icon-button/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "icon-button/live.html",
+			"language": "html",
+			"include": ["L1-L14"]
+		},
+		{ "file": "icon-button/styles.css", "language": "css" }
+	]
+}

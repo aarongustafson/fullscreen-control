@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { normalizeDemoVideo } from '../scripts/normalize-demo-video.js';
 
 test('the silent clip declares the full duration of its encoded frames', async () => {
-	const bytes = await readFile('demo/sample.mp4');
+	const bytes = await readFile('examples/media/sample.mp4');
 	const header = bytes.indexOf('mdhd');
 	expect(bytes[header + 4]).toBe(1);
 	const timescale = bytes.readUInt32BE(header + 24);
@@ -19,7 +19,7 @@ test('the silent clip declares the full duration of its encoded frames', async (
 });
 
 test('recording normalization repairs media timing without changing encoded frames', async () => {
-	const bytes = await readFile('demo/sample.mp4');
+	const bytes = await readFile('examples/media/sample.mp4');
 	const header = bytes.indexOf('mdhd');
 	const original = Buffer.from(bytes);
 	bytes.writeBigUInt64BE(2939n, header + 28);

@@ -1,0 +1,14 @@
+{
+	"id": "automatic-registration",
+	"title": "Automatic registration",
+	"description": "automatic-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "unpkg import example code", "live": "Live example" },
+	"live": { "html": "automatic-registration/live.html" },
+	"sources": [
+		{ "file": "unpkg/registration.html", "language": "html" },
+		{ "file": "automatic-registration/live.html", "language": "html" }
+	],
+	"storybook": false
+}

@@ -1,0 +1,6 @@
+fullscreen-control.icon-only > button {
+	inline-size: 2.75rem;
+	padding: 0.25rem;
+	font-size: 1.75rem;
+	line-height: 1;
+}

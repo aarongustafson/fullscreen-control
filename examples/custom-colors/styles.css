@@ -1,0 +1,9 @@
+fullscreen-control.custom-style > button {
+	background: #a63232;
+	color: #ffffff;
+	border-radius: 1.25rem;
+	font-weight: bold;
+}
+fullscreen-control.custom-style > button:hover {
+	background: #8d2828;
+}

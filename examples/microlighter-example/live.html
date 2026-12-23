@@ -1,0 +1,34 @@
+<fullscreen-control id="code-demo" target="self" aria-label="Greeting example">
+	<micro-lighter
+		language="javascript"
+		controls="copy"
+		line-numbers=""
+		data-syntax-theme="github"
+		data-label="JavaScript"
+	>
+		<pre
+			tabindex="0"
+			aria-label="Greeting code"
+		><code>function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet("world"));</code></pre>
+	</micro-lighter>
+</fullscreen-control>
+<p data-composition-status role="status" hidden>
+	MicroLighter could not fully load. Code remains readable and selectable; use
+	the fullscreen button independently.
+</p>
+<p>
+	Copy uses MicroLighter’s clipboard behavior and English labels. If clipboard
+	access is blocked, select the code and copy it manually. Use Tab to reach
+	Copy and the fullscreen button; Escape or Exit fullscreen returns to this
+	page.
+</p>
+<noscript
+	><p>
+		JavaScript is off. The code remains readable and selectable without
+		highlighting, line numbers, or added controls.
+	</p></noscript
+>

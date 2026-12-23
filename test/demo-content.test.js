@@ -51,7 +51,9 @@ test('plain authored content introduces self mode before optional code compositi
 	expect(controls.length).toBeGreaterThan(1);
 	expect(controls[0].querySelector('micro-lighter')).toBeNull();
 	expect(controls[0].querySelector('h3, h4')).not.toBeNull();
-	expect(controls[0].querySelector('a[href="./frame.html"]')).not.toBeNull();
+	expect(
+		controls[0].querySelector('a[href="../examples/assets/frame.html"]'),
+	).not.toBeNull();
 	expect(controls[0].getAttribute('aria-label')).toBeTruthy();
 	expect(controls[0].getAttribute('error-message')).toBeTruthy();
 	expect(

@@ -331,6 +331,9 @@ behavior still need acceptance testing.
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit the walkthrough in [examples/](./examples/) and run
 `npm run examples:build`. The compiler generates the demos and the published
 [example catalog](./examples/catalog.json) from those inputs. Don’t edit
@@ -354,7 +357,6 @@ Failed tests retain traces in `test-results/`, uploaded as
 network data, so review their contents before sharing.
 
 ```bash
-npm install
 npm test
 npm run test:coverage
 npm run test:browser

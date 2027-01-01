@@ -5,7 +5,7 @@ export default [
 	...eslintConfig,
 	eslintConfigPrettier,
 	{
-		files: ['scripts/**/*.js'],
+		files: ['scripts/**/*.js', 'share-card/*.mjs'],
 		rules: {
 			'import-x/no-extraneous-dependencies': [
 				'error',
